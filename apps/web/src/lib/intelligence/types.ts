@@ -1,6 +1,6 @@
 export type ForecastStatus = "completed" | "insufficient_data" | "failed";
 export type ForecastGranularity = "daily" | "monthly";
-export type IntervalType = "statistical" | "heuristic";
+export type IntervalType = "conformal" | "statistical" | "heuristic";
 
 export type BacktestMetricRow = {
   model_name: string;
@@ -13,6 +13,40 @@ export type BacktestMetricRow = {
   forecast_bias: number | null;
   validation_points: number;
   selected: boolean;
+};
+
+export type HorizonConformalInfo = {
+  bucket_key: string;
+  horizon_label: string;
+  available: boolean;
+  nominal_coverage: number;
+  n_cal: number;
+  k_rank: number;
+  quantile: number | null;
+  interval_source: "conformal" | "heuristic";
+  fallback_reason: string | null;
+};
+
+export type TargetConformalDiagnostics = {
+  target: "revenue" | "expenses" | "net_cash_flow";
+  nominal_coverage: number;
+  conformal_available: boolean;
+  empirical_coverage: number | null;
+  average_interval_width: number | null;
+  test_points_evaluated: number;
+  fallback_reason: string | null;
+  horizons: Record<string, HorizonConformalInfo>;
+};
+
+export type ConformalDiagnostics = {
+  method: string;
+  nominal_coverage: number;
+  conformal_available: boolean;
+  has_untouched_test_set: boolean;
+  split_summary: Record<string, number>;
+  fallback_reason: string | null;
+  temporal_limitation: string | null;
+  targets: Record<string, TargetConformalDiagnostics>;
 };
 
 export type ForecastPoint = {
@@ -36,10 +70,18 @@ export type ForecastPoint = {
 export type HorizonSummary = {
   horizon_days: number;
   projected_revenue: number;
+  projected_revenue_lower?: number | null;
+  projected_revenue_upper?: number | null;
   projected_expenses: number;
+  projected_expenses_lower?: number | null;
+  projected_expenses_upper?: number | null;
   projected_net_cash_flow: number;
+  projected_net_cash_flow_lower?: number | null;
+  projected_net_cash_flow_upper?: number | null;
   projected_ending_cash_balance: number | null;
   cash_shortage_projected: boolean;
+  calibration_sample_count?: number;
+  nominal_coverage?: number;
   interval_type: IntervalType;
 };
 
@@ -61,6 +103,8 @@ export type ForecastRecord = {
   horizon_days: number;
   selected_models: Record<string, string>;
   backtest_metrics: Record<string, BacktestMetricRow[]>;
+  test_metrics?: Record<string, BacktestMetricRow>;
+  conformal_diagnostics?: ConformalDiagnostics | null;
   forecast_points: ForecastPoint[];
   horizon_summaries: Record<string, HorizonSummary>;
   shap_explanations: ShapFeatureAttribution[];

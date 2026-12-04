@@ -12,8 +12,8 @@ from app.services.forecasting.engine import generate_business_forecast
 
 _FORECAST_COLUMNS = (
     "id,business_id,user_id,status,granularity,horizon_days,selected_models,"
-    "backtest_metrics,forecast_points,horizon_summaries,shap_explanations,"
-    "limitations,insufficiency_reason,observations_used,created_at,updated_at"
+    "backtest_metrics,test_metrics,conformal_diagnostics,forecast_points,horizon_summaries,"
+    "shap_explanations,limitations,insufficiency_reason,observations_used,created_at,updated_at"
 )
 _SUMMARY_COLUMNS = (
     "period_month,total_revenue,total_expenses,net_cash_flow,closing_cash_balance,"
@@ -74,6 +74,11 @@ class ForecastService:
                 target: [row.model_dump() for row in rows]
                 for target, rows in result.backtest_metrics.items()
             },
+            "test_metrics": {
+                target: row.model_dump()
+                for target, row in result.test_metrics.items()
+            },
+            "conformal_diagnostics": result.conformal_diagnostics.model_dump(),
             "forecast_points": [pt.model_dump() for pt in result.forecast_points],
             "horizon_summaries": {
                 key: summary.model_dump()

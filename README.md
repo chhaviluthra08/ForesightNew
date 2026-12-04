@@ -64,6 +64,7 @@ Run the SQL files in `supabase/migrations/` in exact chronological order inside 
 3. `20261203000000_processing_jobs_and_financial_ledger.sql`
 4. `20261204000000_forecasts.sql`
 5. `20261205000000_risks_recommendations_and_scenarios.sql`
+6. `20261206000000_conformal_forecast_metrics.sql`
 
 Configure Google OAuth in Supabase (`Authentication -> Providers -> Google`) and add `http://localhost:3000/auth/callback` to the redirect URL allow-list.
 

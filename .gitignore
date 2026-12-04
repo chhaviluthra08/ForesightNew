@@ -16,3 +16,5 @@ __pycache__/
 .vercel
 .idea/
 .vscode/
+supabase/.temp/
+supabase/.temp/

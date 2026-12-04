@@ -38,6 +38,12 @@ export function ForecastBandChart({
   currency: string;
 }) {
   const hasBalance = forecastPoints.some((p) => p.cash_balance !== null);
+  const allConformal =
+    forecastPoints.length > 0 &&
+    forecastPoints.every((p) => p.interval_type === "conformal");
+  const bandLabel = allConformal
+    ? "Conformal 90% band"
+    : "Heuristic uncertainty range";
   const [metric, setMetric] = useState<MetricKey>("net_cash_flow");
 
   if (forecastPoints.length === 0) return null;
@@ -185,7 +191,7 @@ export function ForecastBandChart({
                     }).format(n);
                   return [
                     `${fmt(Number(value[0]))} – ${fmt(Number(value[1]))}`,
-                    "Uncertainty range",
+                    bandLabel,
                   ];
                 }
                 const formatted = new Intl.NumberFormat("en-US", {

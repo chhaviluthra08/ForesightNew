@@ -233,24 +233,45 @@ export function ForecastWorkspace({
             {(["30", "60", "90"] as const).map((key) => {
               const horizon = forecast.horizon_summaries[key];
               if (!horizon) return null;
+              const covPct = Math.round((horizon.nominal_coverage ?? 0.9) * 100);
+              const intervalLabel =
+                horizon.interval_type === "conformal"
+                  ? `Conformal (${covPct}%)`
+                  : horizon.interval_type === "statistical"
+                    ? "Statistical bounds"
+                    : "Heuristic bounds";
+              const hasNetBounds =
+                horizon.projected_net_cash_flow_lower != null &&
+                horizon.projected_net_cash_flow_upper != null;
+              const hasRevBounds =
+                horizon.projected_revenue_lower != null &&
+                horizon.projected_revenue_upper != null;
+              const hasExpBounds =
+                horizon.projected_expenses_lower != null &&
+                horizon.projected_expenses_upper != null;
               return (
                 <div
                   key={key}
                   className="rounded-lg border border-line bg-surface p-6"
                 >
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-xs font-medium tracking-wider text-accent uppercase">
                       Next {horizon.horizon_days} days
                     </span>
-                    <Badge
-                      variant={
-                        horizon.cash_shortage_projected ? "lavender" : "neutral"
-                      }
-                    >
-                      {horizon.cash_shortage_projected
-                        ? "Shortage risk"
-                        : `${horizon.interval_type} bounds`}
-                    </Badge>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      {horizon.cash_shortage_projected ? (
+                        <Badge variant="lavender">Shortage risk</Badge>
+                      ) : null}
+                      <Badge
+                        variant={
+                          horizon.interval_type === "conformal"
+                            ? "accent"
+                            : "neutral"
+                        }
+                      >
+                        {intervalLabel}
+                      </Badge>
+                    </div>
                   </div>
                   <p
                     className={`mt-3 font-serif text-3xl tracking-tight ${
@@ -263,22 +284,37 @@ export function ForecastWorkspace({
                   </p>
                   <p className="mt-1 text-xs text-muted">
                     Projected net cash flow
+                    {hasNetBounds
+                      ? ` (${formatMoney(horizon.projected_net_cash_flow_lower!, currency)} to ${formatMoney(horizon.projected_net_cash_flow_upper!, currency)})`
+                      : ""}
                   </p>
                   <dl className="mt-4 space-y-1.5 border-t border-line pt-4 text-xs">
-                    <div className="flex justify-between">
+                    <div className="flex justify-between gap-2">
                       <dt className="text-muted">Projected inflows</dt>
-                      <dd className="font-medium text-foreground">
+                      <dd className="text-right font-medium text-foreground">
                         {formatMoney(horizon.projected_revenue, currency)}
+                        {hasRevBounds ? (
+                          <span className="block text-[11px] font-normal text-muted">
+                            {formatMoney(horizon.projected_revenue_lower!, currency)} –{" "}
+                            {formatMoney(horizon.projected_revenue_upper!, currency)}
+                          </span>
+                        ) : null}
                       </dd>
                     </div>
-                    <div className="flex justify-between">
+                    <div className="flex justify-between gap-2">
                       <dt className="text-muted">Projected outflows</dt>
-                      <dd className="font-medium text-foreground">
+                      <dd className="text-right font-medium text-foreground">
                         {formatMoney(horizon.projected_expenses, currency)}
+                        {hasExpBounds ? (
+                          <span className="block text-[11px] font-normal text-muted">
+                            {formatMoney(horizon.projected_expenses_lower!, currency)} –{" "}
+                            {formatMoney(horizon.projected_expenses_upper!, currency)}
+                          </span>
+                        ) : null}
                       </dd>
                     </div>
                     {horizon.projected_ending_cash_balance !== null ? (
-                      <div className="flex justify-between">
+                      <div className="flex justify-between gap-2">
                         <dt className="text-muted">Ending cash balance</dt>
                         <dd className="font-medium text-foreground">
                           {formatMoney(
@@ -288,6 +324,15 @@ export function ForecastWorkspace({
                         </dd>
                       </div>
                     ) : null}
+                    <div className="flex justify-between gap-2 pt-1 text-[11px] text-muted">
+                      <dt>Calibration residuals</dt>
+                      <dd>
+                        {horizon.calibration_sample_count &&
+                        horizon.calibration_sample_count > 0
+                          ? `n_cal = ${horizon.calibration_sample_count}`
+                          : "Heuristic fallback"}
+                      </dd>
+                    </div>
                   </dl>
                 </div>
               );
@@ -328,19 +373,216 @@ export function ForecastWorkspace({
           </section>
 
           <section className="space-y-6 rounded-lg border border-line bg-surface p-6 sm:p-8">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 className="font-serif text-2xl tracking-tight">
+                  Uncertainty calibration &amp; untouched test evaluation
+                </h3>
+                <p className="mt-1 text-sm text-muted">
+                  Models are chosen on chronological validation data, calibrated on
+                  disjoint out-of-sample rolling predictions, and evaluated once on
+                  the untouched final test period.
+                </p>
+              </div>
+              <Badge
+                variant={
+                  forecast.conformal_diagnostics?.conformal_available
+                    ? "accent"
+                    : "neutral"
+                }
+              >
+                {forecast.conformal_diagnostics?.conformal_available
+                  ? `Split Conformal (${Math.round((forecast.conformal_diagnostics.nominal_coverage ?? 0.9) * 100)}% nominal)`
+                  : "Heuristic dispersion fallback"}
+              </Badge>
+            </div>
+
+            {forecast.conformal_diagnostics?.fallback_reason ? (
+              <div className="flex items-start gap-2.5 rounded-md border border-line bg-background/70 px-4 py-3 text-sm text-muted">
+                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+                <span>{forecast.conformal_diagnostics.fallback_reason}</span>
+              </div>
+            ) : null}
+
+            {forecast.conformal_diagnostics?.split_summary &&
+            Object.keys(forecast.conformal_diagnostics.split_summary).length > 0 ? (
+              <div className="grid gap-3 sm:grid-cols-4">
+                {(
+                  [
+                    ["train", "Training window"],
+                    ["validation", "Validation selection"],
+                    ["calibration", "Conformal calibration"],
+                    ["test", "Untouched test"],
+                  ] as const
+                ).map(([key, label]) => (
+                  <div
+                    key={key}
+                    className="rounded-md border border-line bg-background/70 px-4 py-3"
+                  >
+                    <p className="text-xs text-muted">{label}</p>
+                    <p className="mt-1 font-mono text-lg font-medium text-foreground">
+                      {forecast.conformal_diagnostics?.split_summary[key] ?? 0}{" "}
+                      <span className="text-xs font-normal text-muted">
+                        {forecast.granularity === "daily" ? "days" : "months"}
+                      </span>
+                    </p>
+                  </div>
+                ))}
+              </div>
+            ) : null}
+
+            {forecast.test_metrics &&
+            Object.keys(forecast.test_metrics).length > 0 ? (
+              <div className="grid gap-4 md:grid-cols-2">
+                {(["revenue", "expenses"] as const).map((targetKey) => {
+                  const row = forecast.test_metrics?.[targetKey];
+                  const targetConf =
+                    forecast.conformal_diagnostics?.targets?.[targetKey];
+                  if (!row && !targetConf) return null;
+                  return (
+                    <div
+                      key={targetKey}
+                      className="rounded-md border border-line bg-background/70 p-4"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <p className="text-xs font-medium tracking-wider text-accent uppercase">
+                          Untouched test · {targetKey}
+                        </p>
+                        {row ? (
+                          <span className="text-xs text-muted">
+                            {row.display_name} ({row.validation_points} test pts)
+                          </span>
+                        ) : null}
+                      </div>
+                      <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-xs sm:grid-cols-3">
+                        <div>
+                          <dt className="text-muted">Test WAPE</dt>
+                          <dd className="font-mono font-medium text-foreground">
+                            {row?.wape !== null && row?.wape !== undefined
+                              ? `${(row.wape * 100).toFixed(1)}%`
+                              : "n/a"}
+                          </dd>
+                        </div>
+                        <div>
+                          <dt className="text-muted">Test MAE</dt>
+                          <dd className="font-mono font-medium text-foreground">
+                            {row?.mae !== null && row?.mae !== undefined
+                              ? formatMoney(row.mae, currency)
+                              : "n/a"}
+                          </dd>
+                        </div>
+                        <div>
+                          <dt className="text-muted">Test Bias</dt>
+                          <dd className="font-mono font-medium text-foreground">
+                            {row?.forecast_bias !== null &&
+                            row?.forecast_bias !== undefined
+                              ? formatMoney(row.forecast_bias, currency)
+                              : "n/a"}
+                          </dd>
+                        </div>
+                        <div>
+                          <dt className="text-muted">Empirical coverage</dt>
+                          <dd className="font-mono font-medium text-foreground">
+                            {targetConf?.empirical_coverage !== null &&
+                            targetConf?.empirical_coverage !== undefined
+                              ? `${(targetConf.empirical_coverage * 100).toFixed(1)}%`
+                              : "n/a"}
+                          </dd>
+                        </div>
+                        <div>
+                          <dt className="text-muted">Avg interval width</dt>
+                          <dd className="font-mono font-medium text-foreground">
+                            {targetConf?.average_interval_width !== null &&
+                            targetConf?.average_interval_width !== undefined
+                              ? formatMoney(
+                                  targetConf.average_interval_width,
+                                  currency,
+                                )
+                              : "n/a"}
+                          </dd>
+                        </div>
+                        <div>
+                          <dt className="text-muted">Calibration status</dt>
+                          <dd className="font-medium text-foreground">
+                            {targetConf?.conformal_available
+                              ? "Calibrated"
+                              : "Heuristic"}
+                          </dd>
+                        </div>
+                      </dl>
+                    </div>
+                  );
+                })}
+              </div>
+            ) : null}
+
+            {forecast.conformal_diagnostics?.targets?.net_cash_flow ? (
+              <div className="rounded-md border border-line bg-background/70 p-4 text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-medium text-foreground">
+                    Net cash-flow conformal calibration (direct error calibration)
+                  </span>
+                  <span className="text-muted">
+                    {forecast.conformal_diagnostics.targets.net_cash_flow
+                      .empirical_coverage !== null &&
+                    forecast.conformal_diagnostics.targets.net_cash_flow
+                      .empirical_coverage !== undefined
+                      ? `Empirical test coverage: ${(forecast.conformal_diagnostics.targets.net_cash_flow.empirical_coverage * 100).toFixed(1)}% · Avg width: ${formatMoney(forecast.conformal_diagnostics.targets.net_cash_flow.average_interval_width ?? 0, currency)}`
+                      : forecast.conformal_diagnostics.targets.net_cash_flow
+                          .fallback_reason ?? "Insufficient calibration sample size"}
+                  </span>
+                </div>
+                <div className="mt-3 grid gap-2 sm:grid-cols-3">
+                  {(["30d", "60d", "90d"] as const).map((bucket) => {
+                    const info =
+                      forecast.conformal_diagnostics?.targets?.net_cash_flow
+                        ?.horizons?.[bucket];
+                    if (!info) return null;
+                    return (
+                      <div
+                        key={bucket}
+                        className="rounded border border-line bg-surface px-3 py-2"
+                      >
+                        <p className="font-medium text-foreground">
+                          {info.horizon_label} ({info.interval_source})
+                        </p>
+                        <p className="mt-0.5 text-muted">
+                          n_cal = {info.n_cal}
+                          {info.available && info.quantile !== null
+                            ? ` · q = ±${formatMoney(info.quantile, currency)}`
+                            : ""}
+                        </p>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            ) : null}
+
+            {forecast.conformal_diagnostics?.temporal_limitation ? (
+              <p className="text-xs leading-5 text-muted">
+                <strong className="font-medium text-foreground">
+                  Temporal dependence note:
+                </strong>{" "}
+                {forecast.conformal_diagnostics.temporal_limitation}
+              </p>
+            ) : null}
+          </section>
+
+          <section className="space-y-6 rounded-lg border border-line bg-surface p-6 sm:p-8">
             <div className="flex items-center gap-2">
               <BarChart3 className="h-5 w-5 text-accent" />
               <h3 className="font-serif text-2xl tracking-tight">
-                Chronological backtest comparison
+                Chronological backtest comparison (validation selection)
               </h3>
             </div>
             <BacktestTable
-              title="Revenue models (out-of-sample)"
+              title="Revenue models (validation split — model selection only)"
               rows={forecast.backtest_metrics.revenue ?? []}
               currency={currency}
             />
             <BacktestTable
-              title="Expense models (out-of-sample)"
+              title="Expense models (validation split — model selection only)"
               rows={forecast.backtest_metrics.expenses ?? []}
               currency={currency}
             />

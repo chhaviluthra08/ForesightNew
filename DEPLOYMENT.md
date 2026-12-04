@@ -17,13 +17,14 @@ Foresight separates its Next.js frontend (**Vercel**), FastAPI + ML backend (**R
 
 ## 2. Database Migrations & Storage Bucket
 
-Open the **Supabase SQL Editor** and execute all five migrations in exact order:
+Open the **Supabase SQL Editor** and execute all six migrations in exact order:
 
 1. `supabase/migrations/20261201100000_users_and_businesses.sql` — `public.users`, `public.businesses`, `handle_new_user()` trigger, and RLS policies.
 2. `supabase/migrations/20261202000000_storage_and_uploaded_files.sql` — Private `financial-uploads` bucket (20 MB cap, CSV/XLS/XLSX/PDF), Storage RLS policies (`storage.foldername(name)[1] = auth.uid()::text`), and `public.uploaded_files`.
 3. `supabase/migrations/20261203000000_processing_jobs_and_financial_ledger.sql` — `public.processing_jobs`, `public.financial_transactions`, `public.monthly_financial_summaries`, and RLS.
 4. `supabase/migrations/20261204000000_forecasts.sql` — `public.forecasts` and RLS.
 5. `supabase/migrations/20261205000000_risks_recommendations_and_scenarios.sql` — `public.risk_alerts`, `public.recommendations`, `public.scenario_runs`, and RLS.
+6. `supabase/migrations/20261206000000_conformal_forecast_metrics.sql` — adds `test_metrics` and `conformal_diagnostics` jsonb columns to `public.forecasts`.
 
 Verify in **Database -> Tables** that **Row Level Security** is enabled on all tables, and in **Storage -> Buckets** that `financial-uploads` is **Private** (`public = false`).
 

@@ -1,11 +1,13 @@
 {
-  "generated_at": "2026-12-03T09:48:24.090181+00:00",
+  "generated_at": "2026-12-04T13:03:33.163974+00:00",
   "config": {
     "seed": 42,
     "months": 30,
-    "backtest_strategy": "chronological_expanding_window",
-    "selection_criterion": "out_of_sample_wape_then_rmse",
-    "synthetic_disclaimer": "Evaluated on seeded synthetic SME scenarios to verify leakage-free backtesting and model selection. Synthetic performance does not establish real-world generalization."
+    "nominal_coverage": 0.9,
+    "backtest_strategy": "chronological_4way_train_val_cal_test",
+    "selection_criterion": "validation_wape_then_rmse",
+    "conformal_method": "split_conformal_horizon_aware",
+    "synthetic_disclaimer": "Evaluated on seeded synthetic SME scenarios to verify leakage-free validation, out-of-sample conformal calibration, and untouched test evaluation. Synthetic performance does not establish real-world generalization."
   },
   "scenarios": [
     {
@@ -13,327 +15,7 @@
       "is_synthetic": true,
       "seed": 42,
       "monthly_observations": 30,
-      "daily_observations": 120,
-      "monthly_revenue_selected": "holt_winters",
-      "monthly_expenses_selected": "xgboost",
-      "daily_revenue_selected": "holt_winters",
-      "monthly_revenue_metrics": [
-        {
-          "model_name": "moving_average",
-          "display_name": "Moving Average Baseline",
-          "eligible": true,
-          "ineligible_reason": null,
-          "mae": 7639.8,
-          "rmse": 11244.98,
-          "wape": 0.1704,
-          "forecast_bias": 1750.38,
-          "validation_points": 6,
-          "selected": false
-        },
-        {
-          "model_name": "holt_winters",
-          "display_name": "Holt-Winters Exponential Smoothing",
-          "eligible": true,
-          "ineligible_reason": null,
-          "mae": 4477.83,
-          "rmse": 9238.68,
-          "wape": 0.0998,
-          "forecast_bias": 4068.06,
-          "validation_points": 6,
-          "selected": true
-        },
-        {
-          "model_name": "sarimax",
-          "display_name": "ARIMA / SARIMAX",
-          "eligible": true,
-          "ineligible_reason": null,
-          "mae": 4840.4,
-          "rmse": 9079.26,
-          "wape": 0.1079,
-          "forecast_bias": 4107.79,
-          "validation_points": 6,
-          "selected": false
-        },
-        {
-          "model_name": "xgboost",
-          "display_name": "XGBoost Regressor",
-          "eligible": true,
-          "ineligible_reason": null,
-          "mae": 4591.33,
-          "rmse": 9408.97,
-          "wape": 0.1024,
-          "forecast_bias": 3438.26,
-          "validation_points": 6,
-          "selected": false
-        }
-      ],
-      "monthly_expenses_metrics": [
-        {
-          "model_name": "moving_average",
-          "display_name": "Moving Average Baseline",
-          "eligible": true,
-          "ineligible_reason": null,
-          "mae": 4696.86,
-          "rmse": 8397.05,
-          "wape": 0.1219,
-          "forecast_bias": 2514.41,
-          "validation_points": 6,
-          "selected": false
-        },
-        {
-          "model_name": "holt_winters",
-          "display_name": "Holt-Winters Exponential Smoothing",
-          "eligible": true,
-          "ineligible_reason": null,
-          "mae": 4115.31,
-          "rmse": 8396.08,
-          "wape": 0.1068,
-          "forecast_bias": 3704.9,
-          "validation_points": 6,
-          "selected": false
-        },
-        {
-          "model_name": "sarimax",
-          "display_name": "ARIMA / SARIMAX",
-          "eligible": true,
-          "ineligible_reason": null,
-          "mae": 4494.08,
-          "rmse": 8370.5,
-          "wape": 0.1166,
-          "forecast_bias": 3830.33,
-          "validation_points": 6,
-          "selected": false
-        },
-        {
-          "model_name": "xgboost",
-          "display_name": "XGBoost Regressor",
-          "eligible": true,
-          "ineligible_reason": null,
-          "mae": 3932.75,
-          "rmse": 8013.77,
-          "wape": 0.102,
-          "forecast_bias": 3023.71,
-          "validation_points": 6,
-          "selected": true
-        }
-      ],
-      "daily_revenue_metrics": [
-        {
-          "model_name": "moving_average",
-          "display_name": "Moving Average Baseline",
-          "eligible": true,
-          "ineligible_reason": null,
-          "mae": 180.31,
-          "rmse": 227.43,
-          "wape": 0.122,
-          "forecast_bias": 57.79,
-          "validation_points": 21,
-          "selected": false
-        },
-        {
-          "model_name": "holt_winters",
-          "display_name": "Holt-Winters Exponential Smoothing",
-          "eligible": true,
-          "ineligible_reason": null,
-          "mae": 164.96,
-          "rmse": 176.16,
-          "wape": 0.1116,
-          "forecast_bias": 65.85,
-          "validation_points": 21,
-          "selected": true
-        },
-        {
-          "model_name": "sarimax",
-          "display_name": "ARIMA / SARIMAX",
-          "eligible": true,
-          "ineligible_reason": null,
-          "mae": 220.59,
-          "rmse": 252.96,
-          "wape": 0.1492,
-          "forecast_bias": 7.91,
-          "validation_points": 21,
-          "selected": false
-        },
-        {
-          "model_name": "xgboost",
-          "display_name": "XGBoost Regressor",
-          "eligible": true,
-          "ineligible_reason": null,
-          "mae": 173.17,
-          "rmse": 207.34,
-          "wape": 0.1171,
-          "forecast_bias": 150.41,
-          "validation_points": 21,
-          "selected": false
-        }
-      ]
-    },
-    {
-      "scenario": "business_growth",
-      "is_synthetic": true,
-      "seed": 43,
-      "monthly_observations": 30,
-      "daily_observations": 120,
-      "monthly_revenue_selected": "holt_winters",
-      "monthly_expenses_selected": "sarimax",
-      "daily_revenue_selected": "holt_winters",
-      "monthly_revenue_metrics": [
-        {
-          "model_name": "moving_average",
-          "display_name": "Moving Average Baseline",
-          "eligible": true,
-          "ineligible_reason": null,
-          "mae": 12259.4,
-          "rmse": 17513.42,
-          "wape": 0.1746,
-          "forecast_bias": 686.55,
-          "validation_points": 6,
-          "selected": false
-        },
-        {
-          "model_name": "holt_winters",
-          "display_name": "Holt-Winters Exponential Smoothing",
-          "eligible": true,
-          "ineligible_reason": null,
-          "mae": 6535.78,
-          "rmse": 14891.29,
-          "wape": 0.0931,
-          "forecast_bias": 5756.67,
-          "validation_points": 6,
-          "selected": true
-        },
-        {
-          "model_name": "sarimax",
-          "display_name": "ARIMA / SARIMAX",
-          "eligible": true,
-          "ineligible_reason": null,
-          "mae": 6608.25,
-          "rmse": 14993.01,
-          "wape": 0.0941,
-          "forecast_bias": 5801.66,
-          "validation_points": 6,
-          "selected": false
-        },
-        {
-          "model_name": "xgboost",
-          "display_name": "XGBoost Regressor",
-          "eligible": true,
-          "ineligible_reason": null,
-          "mae": 10255.14,
-          "rmse": 16308.13,
-          "wape": 0.146,
-          "forecast_bias": 2478.76,
-          "validation_points": 6,
-          "selected": false
-        }
-      ],
-      "monthly_expenses_metrics": [
-        {
-          "model_name": "moving_average",
-          "display_name": "Moving Average Baseline",
-          "eligible": true,
-          "ineligible_reason": null,
-          "mae": 6310.74,
-          "rmse": 10628.44,
-          "wape": 0.132,
-          "forecast_bias": 2009.46,
-          "validation_points": 6,
-          "selected": false
-        },
-        {
-          "model_name": "holt_winters",
-          "display_name": "Holt-Winters Exponential Smoothing",
-          "eligible": true,
-          "ineligible_reason": null,
-          "mae": 5005.38,
-          "rmse": 10040.66,
-          "wape": 0.1047,
-          "forecast_bias": 3517.26,
-          "validation_points": 6,
-          "selected": false
-        },
-        {
-          "model_name": "sarimax",
-          "display_name": "ARIMA / SARIMAX",
-          "eligible": true,
-          "ineligible_reason": null,
-          "mae": 4730.94,
-          "rmse": 10164.92,
-          "wape": 0.099,
-          "forecast_bias": 3900.1,
-          "validation_points": 6,
-          "selected": true
-        },
-        {
-          "model_name": "xgboost",
-          "display_name": "XGBoost Regressor",
-          "eligible": true,
-          "ineligible_reason": null,
-          "mae": 6386.22,
-          "rmse": 10563.52,
-          "wape": 0.1336,
-          "forecast_bias": 2149.08,
-          "validation_points": 6,
-          "selected": false
-        }
-      ],
-      "daily_revenue_metrics": [
-        {
-          "model_name": "moving_average",
-          "display_name": "Moving Average Baseline",
-          "eligible": true,
-          "ineligible_reason": null,
-          "mae": 312.46,
-          "rmse": 372.04,
-          "wape": 0.1241,
-          "forecast_bias": 86.61,
-          "validation_points": 21,
-          "selected": false
-        },
-        {
-          "model_name": "holt_winters",
-          "display_name": "Holt-Winters Exponential Smoothing",
-          "eligible": true,
-          "ineligible_reason": null,
-          "mae": 174.32,
-          "rmse": 232.22,
-          "wape": 0.0692,
-          "forecast_bias": 82.58,
-          "validation_points": 21,
-          "selected": true
-        },
-        {
-          "model_name": "sarimax",
-          "display_name": "ARIMA / SARIMAX",
-          "eligible": true,
-          "ineligible_reason": null,
-          "mae": 265.96,
-          "rmse": 329.46,
-          "wape": 0.1056,
-          "forecast_bias": 84.84,
-          "validation_points": 21,
-          "selected": false
-        },
-        {
-          "model_name": "xgboost",
-          "display_name": "XGBoost Regressor",
-          "eligible": true,
-          "ineligible_reason": null,
-          "mae": 210.62,
-          "rmse": 280.37,
-          "wape": 0.0836,
-          "forecast_bias": 35.19,
-          "validation_points": 21,
-          "selected": false
-        }
-      ]
-    },
-    {
-      "scenario": "declining_revenue",
-      "is_synthetic": true,
-      "seed": 44,
-      "monthly_observations": 30,
-      "daily_observations": 120,
+      "daily_observations": 360,
       "monthly_revenue_selected": "sarimax",
       "monthly_expenses_selected": "sarimax",
       "daily_revenue_selected": "holt_winters",
@@ -343,11 +25,11 @@
           "display_name": "Moving Average Baseline",
           "eligible": true,
           "ineligible_reason": null,
-          "mae": 4285.19,
-          "rmse": 6856.17,
-          "wape": 0.1558,
-          "forecast_bias": 2318.97,
-          "validation_points": 6,
+          "mae": 4353.37,
+          "rmse": 5169.04,
+          "wape": 0.0957,
+          "forecast_bias": -4353.37,
+          "validation_points": 5,
           "selected": false
         },
         {
@@ -355,11 +37,11 @@
           "display_name": "Holt-Winters Exponential Smoothing",
           "eligible": true,
           "ineligible_reason": null,
-          "mae": 3591.1,
-          "rmse": 5218.56,
-          "wape": 0.1306,
-          "forecast_bias": 3043.44,
-          "validation_points": 6,
+          "mae": 4784.92,
+          "rmse": 5287.18,
+          "wape": 0.1052,
+          "forecast_bias": -2196.83,
+          "validation_points": 5,
           "selected": false
         },
         {
@@ -367,11 +49,11 @@
           "display_name": "ARIMA / SARIMAX",
           "eligible": true,
           "ineligible_reason": null,
-          "mae": 3237.75,
-          "rmse": 5044.08,
-          "wape": 0.1177,
-          "forecast_bias": 2755.29,
-          "validation_points": 6,
+          "mae": 3786.03,
+          "rmse": 4205.81,
+          "wape": 0.0832,
+          "forecast_bias": -1646.05,
+          "validation_points": 5,
           "selected": true
         },
         {
@@ -379,11 +61,11 @@
           "display_name": "XGBoost Regressor",
           "eligible": true,
           "ineligible_reason": null,
-          "mae": 3467.8,
-          "rmse": 6573.48,
-          "wape": 0.1261,
-          "forecast_bias": 2810.91,
-          "validation_points": 6,
+          "mae": 5009.78,
+          "rmse": 5478.54,
+          "wape": 0.1033,
+          "forecast_bias": -3335.41,
+          "validation_points": 3,
           "selected": false
         }
       ],
@@ -393,11 +75,11 @@
           "display_name": "Moving Average Baseline",
           "eligible": true,
           "ineligible_reason": null,
-          "mae": 3596.43,
-          "rmse": 7039.17,
-          "wape": 0.111,
-          "forecast_bias": 2560.28,
-          "validation_points": 6,
+          "mae": 1935.56,
+          "rmse": 2462.16,
+          "wape": 0.0485,
+          "forecast_bias": -1777.45,
+          "validation_points": 5,
           "selected": false
         },
         {
@@ -405,11 +87,11 @@
           "display_name": "Holt-Winters Exponential Smoothing",
           "eligible": true,
           "ineligible_reason": null,
-          "mae": 3078.61,
-          "rmse": 6542.92,
-          "wape": 0.095,
-          "forecast_bias": 2828.93,
-          "validation_points": 6,
+          "mae": 2692.73,
+          "rmse": 3105.61,
+          "wape": 0.0674,
+          "forecast_bias": -1127.37,
+          "validation_points": 5,
           "selected": false
         },
         {
@@ -417,11 +99,11 @@
           "display_name": "ARIMA / SARIMAX",
           "eligible": true,
           "ineligible_reason": null,
-          "mae": 2929.09,
-          "rmse": 6380.48,
-          "wape": 0.0904,
-          "forecast_bias": 2597.59,
-          "validation_points": 6,
+          "mae": 1857.34,
+          "rmse": 2201.91,
+          "wape": 0.0465,
+          "forecast_bias": -1041.73,
+          "validation_points": 5,
           "selected": true
         },
         {
@@ -429,11 +111,11 @@
           "display_name": "XGBoost Regressor",
           "eligible": true,
           "ineligible_reason": null,
-          "mae": 3606.37,
-          "rmse": 6930.28,
-          "wape": 0.1113,
-          "forecast_bias": 2505.41,
-          "validation_points": 6,
+          "mae": 2194.17,
+          "rmse": 2686.69,
+          "wape": 0.0531,
+          "forecast_bias": -2071.71,
+          "validation_points": 3,
           "selected": false
         }
       ],
@@ -443,11 +125,11 @@
           "display_name": "Moving Average Baseline",
           "eligible": true,
           "ineligible_reason": null,
-          "mae": 106.42,
-          "rmse": 132.07,
-          "wape": 0.1247,
-          "forecast_bias": 17.82,
-          "validation_points": 21,
+          "mae": 169.76,
+          "rmse": 198.71,
+          "wape": 0.134,
+          "forecast_bias": -10.64,
+          "validation_points": 42,
           "selected": false
         },
         {
@@ -455,11 +137,11 @@
           "display_name": "Holt-Winters Exponential Smoothing",
           "eligible": true,
           "ineligible_reason": null,
-          "mae": 62.79,
-          "rmse": 73.35,
-          "wape": 0.0736,
-          "forecast_bias": 3.38,
-          "validation_points": 21,
+          "mae": 109.76,
+          "rmse": 139.81,
+          "wape": 0.0867,
+          "forecast_bias": -20.39,
+          "validation_points": 42,
           "selected": true
         },
         {
@@ -467,11 +149,11 @@
           "display_name": "ARIMA / SARIMAX",
           "eligible": true,
           "ineligible_reason": null,
-          "mae": 85.97,
-          "rmse": 113.26,
-          "wape": 0.1007,
-          "forecast_bias": -14.51,
-          "validation_points": 21,
+          "mae": 135.99,
+          "rmse": 169.6,
+          "wape": 0.1074,
+          "forecast_bias": -26.29,
+          "validation_points": 42,
           "selected": false
         },
         {
@@ -479,182 +161,187 @@
           "display_name": "XGBoost Regressor",
           "eligible": true,
           "ineligible_reason": null,
-          "mae": 92.22,
-          "rmse": 106.58,
-          "wape": 0.108,
-          "forecast_bias": 17.57,
-          "validation_points": 21,
-          "selected": false
-        }
-      ]
-    },
-    {
-      "scenario": "delayed_customer_payments",
-      "is_synthetic": true,
-      "seed": 45,
-      "monthly_observations": 30,
-      "daily_observations": 120,
-      "monthly_revenue_selected": "moving_average",
-      "monthly_expenses_selected": "holt_winters",
-      "daily_revenue_selected": "holt_winters",
-      "monthly_revenue_metrics": [
-        {
-          "model_name": "moving_average",
-          "display_name": "Moving Average Baseline",
-          "eligible": true,
-          "ineligible_reason": null,
-          "mae": 7797.13,
-          "rmse": 10938.11,
-          "wape": 0.1834,
-          "forecast_bias": 272.42,
-          "validation_points": 6,
-          "selected": true
-        },
-        {
-          "model_name": "holt_winters",
-          "display_name": "Holt-Winters Exponential Smoothing",
-          "eligible": true,
-          "ineligible_reason": null,
-          "mae": 9983.57,
-          "rmse": 13931.33,
-          "wape": 0.2349,
-          "forecast_bias": -2148.01,
-          "validation_points": 6,
-          "selected": false
-        },
-        {
-          "model_name": "sarimax",
-          "display_name": "ARIMA / SARIMAX",
-          "eligible": true,
-          "ineligible_reason": null,
-          "mae": 14326.99,
-          "rmse": 18006.26,
-          "wape": 0.3371,
-          "forecast_bias": 5520.52,
-          "validation_points": 6,
-          "selected": false
-        },
-        {
-          "model_name": "xgboost",
-          "display_name": "XGBoost Regressor",
-          "eligible": true,
-          "ineligible_reason": null,
-          "mae": 8850.61,
-          "rmse": 11410.33,
-          "wape": 0.2082,
-          "forecast_bias": -1795.77,
-          "validation_points": 6,
+          "mae": 121.35,
+          "rmse": 150.52,
+          "wape": 0.0958,
+          "forecast_bias": 17.7,
+          "validation_points": 42,
           "selected": false
         }
       ],
-      "monthly_expenses_metrics": [
-        {
-          "model_name": "moving_average",
-          "display_name": "Moving Average Baseline",
-          "eligible": true,
-          "ineligible_reason": null,
-          "mae": 5448.3,
-          "rmse": 8828.83,
-          "wape": 0.1388,
-          "forecast_bias": 2183.3,
-          "validation_points": 6,
-          "selected": false
+      "monthly_revenue_test_metrics": {
+        "model_name": "sarimax",
+        "display_name": "ARIMA / SARIMAX",
+        "eligible": true,
+        "ineligible_reason": null,
+        "mae": 6064.07,
+        "rmse": 10958.84,
+        "wape": 0.1409,
+        "forecast_bias": 4943.03,
+        "validation_points": 4,
+        "selected": true
+      },
+      "monthly_expenses_test_metrics": {
+        "model_name": "sarimax",
+        "display_name": "ARIMA / SARIMAX",
+        "eligible": true,
+        "ineligible_reason": null,
+        "mae": 5665.5,
+        "rmse": 10036.84,
+        "wape": 0.1527,
+        "forecast_bias": 4432.86,
+        "validation_points": 4,
+        "selected": true
+      },
+      "daily_revenue_test_metrics": {
+        "model_name": "holt_winters",
+        "display_name": "Holt-Winters Exponential Smoothing",
+        "eligible": true,
+        "ineligible_reason": null,
+        "mae": 140.46,
+        "rmse": 167.62,
+        "wape": 0.0902,
+        "forecast_bias": 93.49,
+        "validation_points": 54,
+        "selected": true
+      },
+      "monthly_revenue_conformal": {
+        "conformal_available": true,
+        "empirical_coverage": 0.75,
+        "average_interval_width": 19440.04,
+        "test_points_evaluated": 4,
+        "fallback_reason": null,
+        "split_plan": {
+          "n": 30,
+          "granularity": "monthly",
+          "val_start": 10,
+          "cal_start": 15,
+          "test_start": 26,
+          "has_disjoint_test": true,
+          "has_calibration_window": true,
+          "split_note": null
         },
-        {
-          "model_name": "holt_winters",
-          "display_name": "Holt-Winters Exponential Smoothing",
-          "eligible": true,
-          "ineligible_reason": null,
-          "mae": 4072.34,
-          "rmse": 8271.87,
-          "wape": 0.1038,
-          "forecast_bias": 2716.9,
-          "validation_points": 6,
-          "selected": true
-        },
-        {
-          "model_name": "sarimax",
-          "display_name": "ARIMA / SARIMAX",
-          "eligible": true,
-          "ineligible_reason": null,
-          "mae": 4166.07,
-          "rmse": 8424.6,
-          "wape": 0.1062,
-          "forecast_bias": 3235.8,
-          "validation_points": 6,
-          "selected": false
-        },
-        {
-          "model_name": "xgboost",
-          "display_name": "XGBoost Regressor",
-          "eligible": true,
-          "ineligible_reason": null,
-          "mae": 4456.24,
-          "rmse": 8457.79,
-          "wape": 0.1135,
-          "forecast_bias": 2411.33,
-          "validation_points": 6,
-          "selected": false
+        "horizons": {
+          "30d": {
+            "n_cal": 11,
+            "k_rank": 11,
+            "available": true,
+            "quantile": 6907.8284,
+            "interval_source": "conformal",
+            "fallback_reason": null
+          },
+          "60d": {
+            "n_cal": 10,
+            "k_rank": 10,
+            "available": true,
+            "quantile": 9080.7461,
+            "interval_source": "conformal",
+            "fallback_reason": null
+          },
+          "90d": {
+            "n_cal": 9,
+            "k_rank": 9,
+            "available": true,
+            "quantile": 11445.7479,
+            "interval_source": "conformal",
+            "fallback_reason": null
+          }
         }
-      ],
-      "daily_revenue_metrics": [
-        {
-          "model_name": "moving_average",
-          "display_name": "Moving Average Baseline",
-          "eligible": true,
-          "ineligible_reason": null,
-          "mae": 193.26,
-          "rmse": 237.31,
-          "wape": 0.1251,
-          "forecast_bias": 48.82,
-          "validation_points": 21,
-          "selected": false
+      },
+      "monthly_expenses_conformal": {
+        "conformal_available": true,
+        "empirical_coverage": 0.75,
+        "average_interval_width": 13433.57,
+        "test_points_evaluated": 4,
+        "fallback_reason": null,
+        "split_plan": {
+          "n": 30,
+          "granularity": "monthly",
+          "val_start": 10,
+          "cal_start": 15,
+          "test_start": 26,
+          "has_disjoint_test": true,
+          "has_calibration_window": true,
+          "split_note": null
         },
-        {
-          "model_name": "holt_winters",
-          "display_name": "Holt-Winters Exponential Smoothing",
-          "eligible": true,
-          "ineligible_reason": null,
-          "mae": 149.33,
-          "rmse": 187.98,
-          "wape": 0.0967,
-          "forecast_bias": 63.12,
-          "validation_points": 21,
-          "selected": true
-        },
-        {
-          "model_name": "sarimax",
-          "display_name": "ARIMA / SARIMAX",
-          "eligible": true,
-          "ineligible_reason": null,
-          "mae": 190.37,
-          "rmse": 243.35,
-          "wape": 0.1232,
-          "forecast_bias": 32.39,
-          "validation_points": 21,
-          "selected": false
-        },
-        {
-          "model_name": "xgboost",
-          "display_name": "XGBoost Regressor",
-          "eligible": true,
-          "ineligible_reason": null,
-          "mae": 151.68,
-          "rmse": 195.64,
-          "wape": 0.0982,
-          "forecast_bias": 39.5,
-          "validation_points": 21,
-          "selected": false
+        "horizons": {
+          "30d": {
+            "n_cal": 11,
+            "k_rank": 11,
+            "available": true,
+            "quantile": 5926.6771,
+            "interval_source": "conformal",
+            "fallback_reason": null
+          },
+          "60d": {
+            "n_cal": 10,
+            "k_rank": 10,
+            "available": true,
+            "quantile": 7125.6561,
+            "interval_source": "conformal",
+            "fallback_reason": null
+          },
+          "90d": {
+            "n_cal": 9,
+            "k_rank": 9,
+            "available": true,
+            "quantile": 6907.4021,
+            "interval_source": "conformal",
+            "fallback_reason": null
+          }
         }
-      ]
+      },
+      "daily_revenue_conformal": {
+        "conformal_available": true,
+        "empirical_coverage": 0.9815,
+        "average_interval_width": 656.77,
+        "test_points_evaluated": 54,
+        "fallback_reason": null,
+        "split_plan": {
+          "n": 360,
+          "granularity": "daily",
+          "val_start": 108,
+          "cal_start": 150,
+          "test_start": 306,
+          "has_disjoint_test": true,
+          "has_calibration_window": true,
+          "split_note": null
+        },
+        "horizons": {
+          "30d": {
+            "n_cal": 23,
+            "k_rank": 22,
+            "available": true,
+            "quantile": 297.2186,
+            "interval_source": "conformal",
+            "fallback_reason": null
+          },
+          "60d": {
+            "n_cal": 18,
+            "k_rank": 18,
+            "available": true,
+            "quantile": 367.3417,
+            "interval_source": "conformal",
+            "fallback_reason": null
+          },
+          "90d": {
+            "n_cal": 14,
+            "k_rank": 14,
+            "available": true,
+            "quantile": 520.6404,
+            "interval_source": "conformal",
+            "fallback_reason": null
+          }
+        }
+      }
     },
     {
-      "scenario": "increasing_expenditure",
+      "scenario": "business_growth",
       "is_synthetic": true,
-      "seed": 46,
+      "seed": 43,
       "monthly_observations": 30,
-      "daily_observations": 120,
-      "monthly_revenue_selected": "holt_winters",
+      "daily_observations": 360,
+      "monthly_revenue_selected": "sarimax",
       "monthly_expenses_selected": "sarimax",
       "daily_revenue_selected": "holt_winters",
       "monthly_revenue_metrics": [
@@ -663,11 +350,11 @@
           "display_name": "Moving Average Baseline",
           "eligible": true,
           "ineligible_reason": null,
-          "mae": 8265.66,
-          "rmse": 11893.12,
-          "wape": 0.1766,
-          "forecast_bias": 1259.07,
-          "validation_points": 6,
+          "mae": 7494.06,
+          "rmse": 7852.27,
+          "wape": 0.13,
+          "forecast_bias": -7494.06,
+          "validation_points": 5,
           "selected": false
         },
         {
@@ -675,61 +362,11 @@
           "display_name": "Holt-Winters Exponential Smoothing",
           "eligible": true,
           "ineligible_reason": null,
-          "mae": 4942.61,
-          "rmse": 9792.75,
-          "wape": 0.1056,
-          "forecast_bias": 3293.2,
-          "validation_points": 6,
-          "selected": true
-        },
-        {
-          "model_name": "sarimax",
-          "display_name": "ARIMA / SARIMAX",
-          "eligible": true,
-          "ineligible_reason": null,
-          "mae": 5117.39,
-          "rmse": 10109.17,
-          "wape": 0.1093,
-          "forecast_bias": 3980.76,
-          "validation_points": 6,
-          "selected": false
-        },
-        {
-          "model_name": "xgboost",
-          "display_name": "XGBoost Regressor",
-          "eligible": true,
-          "ineligible_reason": null,
-          "mae": 4984.46,
-          "rmse": 9502.78,
-          "wape": 0.1065,
-          "forecast_bias": 2907.78,
-          "validation_points": 6,
-          "selected": false
-        }
-      ],
-      "monthly_expenses_metrics": [
-        {
-          "model_name": "moving_average",
-          "display_name": "Moving Average Baseline",
-          "eligible": true,
-          "ineligible_reason": null,
-          "mae": 6967.2,
-          "rmse": 11539.46,
-          "wape": 0.1367,
-          "forecast_bias": 2303.88,
-          "validation_points": 6,
-          "selected": false
-        },
-        {
-          "model_name": "holt_winters",
-          "display_name": "Holt-Winters Exponential Smoothing",
-          "eligible": true,
-          "ineligible_reason": null,
-          "mae": 6011.34,
-          "rmse": 11454.81,
-          "wape": 0.118,
-          "forecast_bias": 4008.71,
-          "validation_points": 6,
+          "mae": 4862.6,
+          "rmse": 5575.96,
+          "wape": 0.0844,
+          "forecast_bias": -4540.18,
+          "validation_points": 5,
           "selected": false
         },
         {
@@ -737,11 +374,11 @@
           "display_name": "ARIMA / SARIMAX",
           "eligible": true,
           "ineligible_reason": null,
-          "mae": 5981.49,
-          "rmse": 11547.78,
-          "wape": 0.1174,
-          "forecast_bias": 4383.28,
-          "validation_points": 6,
+          "mae": 4014.45,
+          "rmse": 4906.94,
+          "wape": 0.0697,
+          "forecast_bias": -4014.45,
+          "validation_points": 5,
           "selected": true
         },
         {
@@ -749,122 +386,12 @@
           "display_name": "XGBoost Regressor",
           "eligible": true,
           "ineligible_reason": null,
-          "mae": 7153.96,
-          "rmse": 11246.89,
-          "wape": 0.1404,
-          "forecast_bias": 1652.92,
-          "validation_points": 6,
-          "selected": false
-        }
-      ],
-      "daily_revenue_metrics": [
-        {
-          "model_name": "moving_average",
-          "display_name": "Moving Average Baseline",
-          "eligible": true,
-          "ineligible_reason": null,
-          "mae": 188.59,
-          "rmse": 236.75,
-          "wape": 0.1191,
-          "forecast_bias": 17.72,
-          "validation_points": 21,
-          "selected": false
-        },
-        {
-          "model_name": "holt_winters",
-          "display_name": "Holt-Winters Exponential Smoothing",
-          "eligible": true,
-          "ineligible_reason": null,
-          "mae": 119.03,
-          "rmse": 133.59,
-          "wape": 0.0752,
-          "forecast_bias": 30.86,
-          "validation_points": 21,
-          "selected": true
-        },
-        {
-          "model_name": "sarimax",
-          "display_name": "ARIMA / SARIMAX",
-          "eligible": true,
-          "ineligible_reason": null,
-          "mae": 156.26,
-          "rmse": 194.61,
+          "mae": 6132.15,
+          "rmse": 6934.99,
           "wape": 0.0987,
-          "forecast_bias": -14.08,
-          "validation_points": 21,
+          "forecast_bias": -6132.15,
+          "validation_points": 3,
           "selected": false
-        },
-        {
-          "model_name": "xgboost",
-          "display_name": "XGBoost Regressor",
-          "eligible": true,
-          "ineligible_reason": null,
-          "mae": 138.89,
-          "rmse": 168.63,
-          "wape": 0.0877,
-          "forecast_bias": 45.86,
-          "validation_points": 21,
-          "selected": false
-        }
-      ]
-    },
-    {
-      "scenario": "seasonality",
-      "is_synthetic": true,
-      "seed": 47,
-      "monthly_observations": 30,
-      "daily_observations": 120,
-      "monthly_revenue_selected": "xgboost",
-      "monthly_expenses_selected": "holt_winters",
-      "daily_revenue_selected": "xgboost",
-      "monthly_revenue_metrics": [
-        {
-          "model_name": "moving_average",
-          "display_name": "Moving Average Baseline",
-          "eligible": true,
-          "ineligible_reason": null,
-          "mae": 15755.11,
-          "rmse": 17631.4,
-          "wape": 0.3098,
-          "forecast_bias": -5843.42,
-          "validation_points": 6,
-          "selected": false
-        },
-        {
-          "model_name": "holt_winters",
-          "display_name": "Holt-Winters Exponential Smoothing",
-          "eligible": true,
-          "ineligible_reason": null,
-          "mae": 5323.6,
-          "rmse": 11388.28,
-          "wape": 0.1047,
-          "forecast_bias": 3988.45,
-          "validation_points": 6,
-          "selected": false
-        },
-        {
-          "model_name": "sarimax",
-          "display_name": "ARIMA / SARIMAX",
-          "eligible": true,
-          "ineligible_reason": null,
-          "mae": 5134.12,
-          "rmse": 11292.55,
-          "wape": 0.101,
-          "forecast_bias": 4314.68,
-          "validation_points": 6,
-          "selected": false
-        },
-        {
-          "model_name": "xgboost",
-          "display_name": "XGBoost Regressor",
-          "eligible": true,
-          "ineligible_reason": null,
-          "mae": 5130.67,
-          "rmse": 10048.93,
-          "wape": 0.1009,
-          "forecast_bias": 3291.29,
-          "validation_points": 6,
-          "selected": true
         }
       ],
       "monthly_expenses_metrics": [
@@ -873,11 +400,11 @@
           "display_name": "Moving Average Baseline",
           "eligible": true,
           "ineligible_reason": null,
-          "mae": 7534.99,
-          "rmse": 10191.08,
-          "wape": 0.1844,
-          "forecast_bias": -100.38,
-          "validation_points": 6,
+          "mae": 2716.71,
+          "rmse": 3104.56,
+          "wape": 0.0614,
+          "forecast_bias": -2716.71,
+          "validation_points": 5,
           "selected": false
         },
         {
@@ -885,35 +412,35 @@
           "display_name": "Holt-Winters Exponential Smoothing",
           "eligible": true,
           "ineligible_reason": null,
-          "mae": 3973.73,
-          "rmse": 8913.81,
-          "wape": 0.0972,
-          "forecast_bias": 3483.08,
-          "validation_points": 6,
-          "selected": true
+          "mae": 2594.03,
+          "rmse": 3276.63,
+          "wape": 0.0586,
+          "forecast_bias": -2224.34,
+          "validation_points": 5,
+          "selected": false
         },
         {
           "model_name": "sarimax",
           "display_name": "ARIMA / SARIMAX",
           "eligible": true,
           "ineligible_reason": null,
-          "mae": 4139.53,
-          "rmse": 8873.42,
-          "wape": 0.1013,
-          "forecast_bias": 3828.87,
-          "validation_points": 6,
-          "selected": false
+          "mae": 2189.36,
+          "rmse": 2567.9,
+          "wape": 0.0495,
+          "forecast_bias": -1860.85,
+          "validation_points": 5,
+          "selected": true
         },
         {
           "model_name": "xgboost",
           "display_name": "XGBoost Regressor",
           "eligible": true,
           "ineligible_reason": null,
-          "mae": 4360.12,
-          "rmse": 8091.81,
-          "wape": 0.1067,
-          "forecast_bias": 2151.69,
-          "validation_points": 6,
+          "mae": 2798.8,
+          "rmse": 3360.21,
+          "wape": 0.061,
+          "forecast_bias": -2798.8,
+          "validation_points": 3,
           "selected": false
         }
       ],
@@ -923,11 +450,11 @@
           "display_name": "Moving Average Baseline",
           "eligible": true,
           "ineligible_reason": null,
-          "mae": 219.65,
-          "rmse": 276.1,
-          "wape": 0.113,
-          "forecast_bias": 36.39,
-          "validation_points": 21,
+          "mae": 247.52,
+          "rmse": 315.85,
+          "wape": 0.1321,
+          "forecast_bias": -57.02,
+          "validation_points": 42,
           "selected": false
         },
         {
@@ -935,23 +462,23 @@
           "display_name": "Holt-Winters Exponential Smoothing",
           "eligible": true,
           "ineligible_reason": null,
-          "mae": 147.51,
-          "rmse": 174.6,
-          "wape": 0.0759,
-          "forecast_bias": 35.14,
-          "validation_points": 21,
-          "selected": false
+          "mae": 135.41,
+          "rmse": 167.38,
+          "wape": 0.0723,
+          "forecast_bias": -50.94,
+          "validation_points": 42,
+          "selected": true
         },
         {
           "model_name": "sarimax",
           "display_name": "ARIMA / SARIMAX",
           "eligible": true,
           "ineligible_reason": null,
-          "mae": 168.83,
-          "rmse": 204.2,
-          "wape": 0.0868,
-          "forecast_bias": 6.42,
-          "validation_points": 21,
+          "mae": 196.36,
+          "rmse": 241.04,
+          "wape": 0.1048,
+          "forecast_bias": -46.81,
+          "validation_points": 42,
           "selected": false
         },
         {
@@ -959,22 +486,187 @@
           "display_name": "XGBoost Regressor",
           "eligible": true,
           "ineligible_reason": null,
-          "mae": 146.82,
-          "rmse": 184.4,
-          "wape": 0.0755,
-          "forecast_bias": 65.79,
-          "validation_points": 21,
-          "selected": true
+          "mae": 144.81,
+          "rmse": 181.08,
+          "wape": 0.0773,
+          "forecast_bias": -22.85,
+          "validation_points": 42,
+          "selected": false
         }
-      ]
+      ],
+      "monthly_revenue_test_metrics": {
+        "model_name": "sarimax",
+        "display_name": "ARIMA / SARIMAX",
+        "eligible": true,
+        "ineligible_reason": null,
+        "mae": 9361.42,
+        "rmse": 18402.87,
+        "wape": 0.1369,
+        "forecast_bias": 9184.92,
+        "validation_points": 4,
+        "selected": true
+      },
+      "monthly_expenses_test_metrics": {
+        "model_name": "sarimax",
+        "display_name": "ARIMA / SARIMAX",
+        "eligible": true,
+        "ineligible_reason": null,
+        "mae": 6619.63,
+        "rmse": 12425.12,
+        "wape": 0.1444,
+        "forecast_bias": 6478.28,
+        "validation_points": 4,
+        "selected": true
+      },
+      "daily_revenue_test_metrics": {
+        "model_name": "holt_winters",
+        "display_name": "Holt-Winters Exponential Smoothing",
+        "eligible": true,
+        "ineligible_reason": null,
+        "mae": 183.46,
+        "rmse": 235.4,
+        "wape": 0.0714,
+        "forecast_bias": 11.62,
+        "validation_points": 54,
+        "selected": true
+      },
+      "monthly_revenue_conformal": {
+        "conformal_available": true,
+        "empirical_coverage": 0.75,
+        "average_interval_width": 26413.66,
+        "test_points_evaluated": 4,
+        "fallback_reason": null,
+        "split_plan": {
+          "n": 30,
+          "granularity": "monthly",
+          "val_start": 10,
+          "cal_start": 15,
+          "test_start": 26,
+          "has_disjoint_test": true,
+          "has_calibration_window": true,
+          "split_note": null
+        },
+        "horizons": {
+          "30d": {
+            "n_cal": 11,
+            "k_rank": 11,
+            "available": true,
+            "quantile": 6362.8041,
+            "interval_source": "conformal",
+            "fallback_reason": null
+          },
+          "60d": {
+            "n_cal": 10,
+            "k_rank": 10,
+            "available": true,
+            "quantile": 10863.9361,
+            "interval_source": "conformal",
+            "fallback_reason": null
+          },
+          "90d": {
+            "n_cal": 9,
+            "k_rank": 9,
+            "available": true,
+            "quantile": 17800.2914,
+            "interval_source": "conformal",
+            "fallback_reason": null
+          }
+        }
+      },
+      "monthly_expenses_conformal": {
+        "conformal_available": true,
+        "empirical_coverage": 0.75,
+        "average_interval_width": 13100.94,
+        "test_points_evaluated": 4,
+        "fallback_reason": null,
+        "split_plan": {
+          "n": 30,
+          "granularity": "monthly",
+          "val_start": 10,
+          "cal_start": 15,
+          "test_start": 26,
+          "has_disjoint_test": true,
+          "has_calibration_window": true,
+          "split_note": null
+        },
+        "horizons": {
+          "30d": {
+            "n_cal": 11,
+            "k_rank": 11,
+            "available": true,
+            "quantile": 5701.562,
+            "interval_source": "conformal",
+            "fallback_reason": null
+          },
+          "60d": {
+            "n_cal": 10,
+            "k_rank": 10,
+            "available": true,
+            "quantile": 5412.3352,
+            "interval_source": "conformal",
+            "fallback_reason": null
+          },
+          "90d": {
+            "n_cal": 9,
+            "k_rank": 9,
+            "available": true,
+            "quantile": 7543.9899,
+            "interval_source": "conformal",
+            "fallback_reason": null
+          }
+        }
+      },
+      "daily_revenue_conformal": {
+        "conformal_available": true,
+        "empirical_coverage": 0.9444,
+        "average_interval_width": 953.33,
+        "test_points_evaluated": 54,
+        "fallback_reason": null,
+        "split_plan": {
+          "n": 360,
+          "granularity": "daily",
+          "val_start": 108,
+          "cal_start": 150,
+          "test_start": 306,
+          "has_disjoint_test": true,
+          "has_calibration_window": true,
+          "split_note": null
+        },
+        "horizons": {
+          "30d": {
+            "n_cal": 23,
+            "k_rank": 22,
+            "available": true,
+            "quantile": 470.1466,
+            "interval_source": "conformal",
+            "fallback_reason": null
+          },
+          "60d": {
+            "n_cal": 18,
+            "k_rank": 18,
+            "available": true,
+            "quantile": 484.8152,
+            "interval_source": "conformal",
+            "fallback_reason": null
+          },
+          "90d": {
+            "n_cal": 14,
+            "k_rank": 14,
+            "available": true,
+            "quantile": 771.2575,
+            "interval_source": "conformal",
+            "fallback_reason": null
+          }
+        }
+      }
     },
     {
-      "scenario": "cash_flow_crisis",
+      "scenario": "declining_revenue",
       "is_synthetic": true,
-      "seed": 48,
+      "seed": 44,
       "monthly_observations": 30,
-      "daily_observations": 120,
-      "monthly_revenue_selected": "holt_winters",
+      "daily_observations": 360,
+      "monthly_revenue_selected": "moving_average",
       "monthly_expenses_selected": "moving_average",
       "daily_revenue_selected": "holt_winters",
       "monthly_revenue_metrics": [
@@ -983,35 +675,35 @@
           "display_name": "Moving Average Baseline",
           "eligible": true,
           "ineligible_reason": null,
-          "mae": 5084.49,
-          "rmse": 7363.71,
-          "wape": 0.195,
-          "forecast_bias": 4651.9,
-          "validation_points": 6,
-          "selected": false
+          "mae": 2510.07,
+          "rmse": 3261.39,
+          "wape": 0.0623,
+          "forecast_bias": -2081.7,
+          "validation_points": 5,
+          "selected": true
         },
         {
           "model_name": "holt_winters",
           "display_name": "Holt-Winters Exponential Smoothing",
           "eligible": true,
           "ineligible_reason": null,
-          "mae": 3198.6,
-          "rmse": 4376.77,
-          "wape": 0.1226,
-          "forecast_bias": 1943.13,
-          "validation_points": 6,
-          "selected": true
+          "mae": 5964.89,
+          "rmse": 6434.62,
+          "wape": 0.1482,
+          "forecast_bias": -3543.83,
+          "validation_points": 5,
+          "selected": false
         },
         {
           "model_name": "sarimax",
           "display_name": "ARIMA / SARIMAX",
           "eligible": true,
           "ineligible_reason": null,
-          "mae": 4121.09,
-          "rmse": 5695.66,
-          "wape": 0.158,
-          "forecast_bias": 3613.4,
-          "validation_points": 6,
+          "mae": 3029.59,
+          "rmse": 3331.84,
+          "wape": 0.0753,
+          "forecast_bias": -768.96,
+          "validation_points": 5,
           "selected": false
         },
         {
@@ -1019,11 +711,11 @@
           "display_name": "XGBoost Regressor",
           "eligible": true,
           "ineligible_reason": null,
-          "mae": 5695.71,
-          "rmse": 7079.78,
-          "wape": 0.2184,
-          "forecast_bias": 5663.11,
-          "validation_points": 6,
+          "mae": 5132.53,
+          "rmse": 5343.15,
+          "wape": 0.1222,
+          "forecast_bias": -2256.18,
+          "validation_points": 3,
           "selected": false
         }
       ],
@@ -1033,11 +725,11 @@
           "display_name": "Moving Average Baseline",
           "eligible": true,
           "ineligible_reason": null,
-          "mae": 4686.14,
-          "rmse": 8425.78,
-          "wape": 0.1231,
-          "forecast_bias": 4154.61,
-          "validation_points": 6,
+          "mae": 1124.55,
+          "rmse": 1308.44,
+          "wape": 0.0291,
+          "forecast_bias": -942.68,
+          "validation_points": 5,
           "selected": true
         },
         {
@@ -1045,11 +737,11 @@
           "display_name": "Holt-Winters Exponential Smoothing",
           "eligible": true,
           "ineligible_reason": null,
-          "mae": 5478.39,
-          "rmse": 8894.95,
-          "wape": 0.1439,
-          "forecast_bias": 5478.39,
-          "validation_points": 6,
+          "mae": 2553.87,
+          "rmse": 2736.13,
+          "wape": 0.0662,
+          "forecast_bias": -2097.78,
+          "validation_points": 5,
           "selected": false
         },
         {
@@ -1057,11 +749,11 @@
           "display_name": "ARIMA / SARIMAX",
           "eligible": true,
           "ineligible_reason": null,
-          "mae": 5767.51,
-          "rmse": 8717.77,
-          "wape": 0.1515,
-          "forecast_bias": 5767.51,
-          "validation_points": 6,
+          "mae": 1230.95,
+          "rmse": 1333.7,
+          "wape": 0.0319,
+          "forecast_bias": -525.55,
+          "validation_points": 5,
           "selected": false
         },
         {
@@ -1069,11 +761,11 @@
           "display_name": "XGBoost Regressor",
           "eligible": true,
           "ineligible_reason": null,
-          "mae": 5135.33,
-          "rmse": 8983.91,
-          "wape": 0.1349,
-          "forecast_bias": 4935.9,
-          "validation_points": 6,
+          "mae": 1327.53,
+          "rmse": 1425.84,
+          "wape": 0.034,
+          "forecast_bias": -388.92,
+          "validation_points": 3,
           "selected": false
         }
       ],
@@ -1083,11 +775,11 @@
           "display_name": "Moving Average Baseline",
           "eligible": true,
           "ineligible_reason": null,
-          "mae": 91.2,
-          "rmse": 112.88,
-          "wape": 0.1336,
-          "forecast_bias": 51.84,
-          "validation_points": 21,
+          "mae": 111.4,
+          "rmse": 138.2,
+          "wape": 0.1231,
+          "forecast_bias": 10.46,
+          "validation_points": 42,
           "selected": false
         },
         {
@@ -1095,11 +787,11 @@
           "display_name": "Holt-Winters Exponential Smoothing",
           "eligible": true,
           "ineligible_reason": null,
-          "mae": 52.62,
-          "rmse": 64.85,
-          "wape": 0.0771,
-          "forecast_bias": 22.58,
-          "validation_points": 21,
+          "mae": 82.75,
+          "rmse": 105.6,
+          "wape": 0.0914,
+          "forecast_bias": 12.31,
+          "validation_points": 42,
           "selected": true
         },
         {
@@ -1107,11 +799,11 @@
           "display_name": "ARIMA / SARIMAX",
           "eligible": true,
           "ineligible_reason": null,
-          "mae": 74.34,
-          "rmse": 86.75,
-          "wape": 0.1089,
-          "forecast_bias": 5.58,
-          "validation_points": 21,
+          "mae": 115.95,
+          "rmse": 141.47,
+          "wape": 0.1281,
+          "forecast_bias": -2.08,
+          "validation_points": 42,
           "selected": false
         },
         {
@@ -1119,14 +811,1479 @@
           "display_name": "XGBoost Regressor",
           "eligible": true,
           "ineligible_reason": null,
-          "mae": 67.21,
-          "rmse": 84.89,
-          "wape": 0.0984,
-          "forecast_bias": 34.5,
-          "validation_points": 21,
+          "mae": 100.41,
+          "rmse": 129.7,
+          "wape": 0.1109,
+          "forecast_bias": -17.23,
+          "validation_points": 42,
           "selected": false
         }
-      ]
+      ],
+      "monthly_revenue_test_metrics": {
+        "model_name": "moving_average",
+        "display_name": "Moving Average Baseline",
+        "eligible": true,
+        "ineligible_reason": null,
+        "mae": 4898.8,
+        "rmse": 8515.97,
+        "wape": 0.1919,
+        "forecast_bias": 4862.1,
+        "validation_points": 4,
+        "selected": true
+      },
+      "monthly_expenses_test_metrics": {
+        "model_name": "moving_average",
+        "display_name": "Moving Average Baseline",
+        "eligible": true,
+        "ineligible_reason": null,
+        "mae": 4716.16,
+        "rmse": 8632.54,
+        "wape": 0.1536,
+        "forecast_bias": 4423.01,
+        "validation_points": 4,
+        "selected": true
+      },
+      "daily_revenue_test_metrics": {
+        "model_name": "holt_winters",
+        "display_name": "Holt-Winters Exponential Smoothing",
+        "eligible": true,
+        "ineligible_reason": null,
+        "mae": 74.96,
+        "rmse": 91.47,
+        "wape": 0.0815,
+        "forecast_bias": -0.94,
+        "validation_points": 54,
+        "selected": true
+      },
+      "monthly_revenue_conformal": {
+        "conformal_available": true,
+        "empirical_coverage": 0.75,
+        "average_interval_width": 25622.22,
+        "test_points_evaluated": 4,
+        "fallback_reason": null,
+        "split_plan": {
+          "n": 30,
+          "granularity": "monthly",
+          "val_start": 10,
+          "cal_start": 15,
+          "test_start": 26,
+          "has_disjoint_test": true,
+          "has_calibration_window": true,
+          "split_note": null
+        },
+        "horizons": {
+          "30d": {
+            "n_cal": 11,
+            "k_rank": 11,
+            "available": true,
+            "quantile": 9782.4533,
+            "interval_source": "conformal",
+            "fallback_reason": null
+          },
+          "60d": {
+            "n_cal": 10,
+            "k_rank": 10,
+            "available": true,
+            "quantile": 13068.33,
+            "interval_source": "conformal",
+            "fallback_reason": null
+          },
+          "90d": {
+            "n_cal": 9,
+            "k_rank": 9,
+            "available": true,
+            "quantile": 14196.8333,
+            "interval_source": "conformal",
+            "fallback_reason": null
+          }
+        }
+      },
+      "monthly_expenses_conformal": {
+        "conformal_available": true,
+        "empirical_coverage": 0.75,
+        "average_interval_width": 13046.0,
+        "test_points_evaluated": 4,
+        "fallback_reason": null,
+        "split_plan": {
+          "n": 30,
+          "granularity": "monthly",
+          "val_start": 10,
+          "cal_start": 15,
+          "test_start": 26,
+          "has_disjoint_test": true,
+          "has_calibration_window": true,
+          "split_note": null
+        },
+        "horizons": {
+          "30d": {
+            "n_cal": 11,
+            "k_rank": 11,
+            "available": true,
+            "quantile": 5405.2533,
+            "interval_source": "conformal",
+            "fallback_reason": null
+          },
+          "60d": {
+            "n_cal": 10,
+            "k_rank": 10,
+            "available": true,
+            "quantile": 6611.9667,
+            "interval_source": "conformal",
+            "fallback_reason": null
+          },
+          "90d": {
+            "n_cal": 9,
+            "k_rank": 9,
+            "available": true,
+            "quantile": 7037.3933,
+            "interval_source": "conformal",
+            "fallback_reason": null
+          }
+        }
+      },
+      "daily_revenue_conformal": {
+        "conformal_available": true,
+        "empirical_coverage": 0.9444,
+        "average_interval_width": 438.75,
+        "test_points_evaluated": 54,
+        "fallback_reason": null,
+        "split_plan": {
+          "n": 360,
+          "granularity": "daily",
+          "val_start": 108,
+          "cal_start": 150,
+          "test_start": 306,
+          "has_disjoint_test": true,
+          "has_calibration_window": true,
+          "split_note": null
+        },
+        "horizons": {
+          "30d": {
+            "n_cal": 23,
+            "k_rank": 22,
+            "available": true,
+            "quantile": 175.6851,
+            "interval_source": "conformal",
+            "fallback_reason": null
+          },
+          "60d": {
+            "n_cal": 18,
+            "k_rank": 18,
+            "available": true,
+            "quantile": 273.9821,
+            "interval_source": "conformal",
+            "fallback_reason": null
+          },
+          "90d": {
+            "n_cal": 14,
+            "k_rank": 14,
+            "available": true,
+            "quantile": 366.1398,
+            "interval_source": "conformal",
+            "fallback_reason": null
+          }
+        }
+      }
+    },
+    {
+      "scenario": "delayed_customer_payments",
+      "is_synthetic": true,
+      "seed": 45,
+      "monthly_observations": 30,
+      "daily_observations": 360,
+      "monthly_revenue_selected": "moving_average",
+      "monthly_expenses_selected": "xgboost",
+      "daily_revenue_selected": "holt_winters",
+      "monthly_revenue_metrics": [
+        {
+          "model_name": "moving_average",
+          "display_name": "Moving Average Baseline",
+          "eligible": true,
+          "ineligible_reason": null,
+          "mae": 6479.8,
+          "rmse": 9010.75,
+          "wape": 0.1791,
+          "forecast_bias": 1096.57,
+          "validation_points": 5,
+          "selected": true
+        },
+        {
+          "model_name": "holt_winters",
+          "display_name": "Holt-Winters Exponential Smoothing",
+          "eligible": true,
+          "ineligible_reason": null,
+          "mae": 7714.47,
+          "rmse": 9967.24,
+          "wape": 0.2133,
+          "forecast_bias": 229.46,
+          "validation_points": 5,
+          "selected": false
+        },
+        {
+          "model_name": "sarimax",
+          "display_name": "ARIMA / SARIMAX",
+          "eligible": true,
+          "ineligible_reason": null,
+          "mae": 6508.23,
+          "rmse": 9907.26,
+          "wape": 0.1799,
+          "forecast_bias": 1992.95,
+          "validation_points": 5,
+          "selected": false
+        },
+        {
+          "model_name": "xgboost",
+          "display_name": "XGBoost Regressor",
+          "eligible": true,
+          "ineligible_reason": null,
+          "mae": 12877.58,
+          "rmse": 14697.35,
+          "wape": 0.3798,
+          "forecast_bias": 1118.7,
+          "validation_points": 3,
+          "selected": false
+        }
+      ],
+      "monthly_expenses_metrics": [
+        {
+          "model_name": "moving_average",
+          "display_name": "Moving Average Baseline",
+          "eligible": true,
+          "ineligible_reason": null,
+          "mae": 1640.33,
+          "rmse": 1989.36,
+          "wape": 0.0412,
+          "forecast_bias": -1640.33,
+          "validation_points": 5,
+          "selected": false
+        },
+        {
+          "model_name": "holt_winters",
+          "display_name": "Holt-Winters Exponential Smoothing",
+          "eligible": true,
+          "ineligible_reason": null,
+          "mae": 2811.62,
+          "rmse": 3534.61,
+          "wape": 0.0706,
+          "forecast_bias": -2563.43,
+          "validation_points": 5,
+          "selected": false
+        },
+        {
+          "model_name": "sarimax",
+          "display_name": "ARIMA / SARIMAX",
+          "eligible": true,
+          "ineligible_reason": null,
+          "mae": 1438.34,
+          "rmse": 1727.6,
+          "wape": 0.0361,
+          "forecast_bias": -1042.61,
+          "validation_points": 5,
+          "selected": false
+        },
+        {
+          "model_name": "xgboost",
+          "display_name": "XGBoost Regressor",
+          "eligible": true,
+          "ineligible_reason": null,
+          "mae": 1333.55,
+          "rmse": 1416.97,
+          "wape": 0.0326,
+          "forecast_bias": -896.09,
+          "validation_points": 3,
+          "selected": true
+        }
+      ],
+      "daily_revenue_metrics": [
+        {
+          "model_name": "moving_average",
+          "display_name": "Moving Average Baseline",
+          "eligible": true,
+          "ineligible_reason": null,
+          "mae": 117.49,
+          "rmse": 153.61,
+          "wape": 0.0987,
+          "forecast_bias": 13.05,
+          "validation_points": 42,
+          "selected": false
+        },
+        {
+          "model_name": "holt_winters",
+          "display_name": "Holt-Winters Exponential Smoothing",
+          "eligible": true,
+          "ineligible_reason": null,
+          "mae": 66.36,
+          "rmse": 83.52,
+          "wape": 0.0557,
+          "forecast_bias": 3.36,
+          "validation_points": 42,
+          "selected": true
+        },
+        {
+          "model_name": "sarimax",
+          "display_name": "ARIMA / SARIMAX",
+          "eligible": true,
+          "ineligible_reason": null,
+          "mae": 96.34,
+          "rmse": 123.53,
+          "wape": 0.0809,
+          "forecast_bias": -0.97,
+          "validation_points": 42,
+          "selected": false
+        },
+        {
+          "model_name": "xgboost",
+          "display_name": "XGBoost Regressor",
+          "eligible": true,
+          "ineligible_reason": null,
+          "mae": 79.62,
+          "rmse": 102.53,
+          "wape": 0.0669,
+          "forecast_bias": 26.38,
+          "validation_points": 42,
+          "selected": false
+        }
+      ],
+      "monthly_revenue_test_metrics": {
+        "model_name": "moving_average",
+        "display_name": "Moving Average Baseline",
+        "eligible": true,
+        "ineligible_reason": null,
+        "mae": 9718.74,
+        "rmse": 10625.8,
+        "wape": 0.2295,
+        "forecast_bias": -1323.17,
+        "validation_points": 4,
+        "selected": true
+      },
+      "monthly_expenses_test_metrics": {
+        "model_name": "xgboost",
+        "display_name": "XGBoost Regressor",
+        "eligible": true,
+        "ineligible_reason": null,
+        "mae": 5280.33,
+        "rmse": 9810.38,
+        "wape": 0.1417,
+        "forecast_bias": 4701.92,
+        "validation_points": 4,
+        "selected": true
+      },
+      "daily_revenue_test_metrics": {
+        "model_name": "holt_winters",
+        "display_name": "Holt-Winters Exponential Smoothing",
+        "eligible": true,
+        "ineligible_reason": null,
+        "mae": 149.96,
+        "rmse": 180.97,
+        "wape": 0.0947,
+        "forecast_bias": 49.43,
+        "validation_points": 54,
+        "selected": true
+      },
+      "monthly_revenue_conformal": {
+        "conformal_available": true,
+        "empirical_coverage": 0.75,
+        "average_interval_width": 25626.6,
+        "test_points_evaluated": 4,
+        "fallback_reason": null,
+        "split_plan": {
+          "n": 30,
+          "granularity": "monthly",
+          "val_start": 10,
+          "cal_start": 15,
+          "test_start": 26,
+          "has_disjoint_test": true,
+          "has_calibration_window": true,
+          "split_note": null
+        },
+        "horizons": {
+          "30d": {
+            "n_cal": 11,
+            "k_rank": 11,
+            "available": true,
+            "quantile": 13677.8633,
+            "interval_source": "conformal",
+            "fallback_reason": null
+          },
+          "60d": {
+            "n_cal": 10,
+            "k_rank": 10,
+            "available": true,
+            "quantile": 13467.5333,
+            "interval_source": "conformal",
+            "fallback_reason": null
+          },
+          "90d": {
+            "n_cal": 9,
+            "k_rank": 9,
+            "available": true,
+            "quantile": 12053.9033,
+            "interval_source": "conformal",
+            "fallback_reason": null
+          }
+        }
+      },
+      "monthly_expenses_conformal": {
+        "conformal_available": true,
+        "empirical_coverage": 0.75,
+        "average_interval_width": 6861.21,
+        "test_points_evaluated": 4,
+        "fallback_reason": null,
+        "split_plan": {
+          "n": 30,
+          "granularity": "monthly",
+          "val_start": 10,
+          "cal_start": 15,
+          "test_start": 26,
+          "has_disjoint_test": true,
+          "has_calibration_window": true,
+          "split_note": null
+        },
+        "horizons": {
+          "30d": {
+            "n_cal": 11,
+            "k_rank": 11,
+            "available": true,
+            "quantile": 3820.9091,
+            "interval_source": "conformal",
+            "fallback_reason": null
+          },
+          "60d": {
+            "n_cal": 10,
+            "k_rank": 10,
+            "available": true,
+            "quantile": 3671.0028,
+            "interval_source": "conformal",
+            "fallback_reason": null
+          },
+          "90d": {
+            "n_cal": 9,
+            "k_rank": 9,
+            "available": true,
+            "quantile": 3115.2528,
+            "interval_source": "conformal",
+            "fallback_reason": null
+          }
+        }
+      },
+      "daily_revenue_conformal": {
+        "conformal_available": true,
+        "empirical_coverage": 1.0,
+        "average_interval_width": 879.08,
+        "test_points_evaluated": 54,
+        "fallback_reason": null,
+        "split_plan": {
+          "n": 360,
+          "granularity": "daily",
+          "val_start": 108,
+          "cal_start": 150,
+          "test_start": 306,
+          "has_disjoint_test": true,
+          "has_calibration_window": true,
+          "split_note": null
+        },
+        "horizons": {
+          "30d": {
+            "n_cal": 23,
+            "k_rank": 22,
+            "available": true,
+            "quantile": 380.4991,
+            "interval_source": "conformal",
+            "fallback_reason": null
+          },
+          "60d": {
+            "n_cal": 18,
+            "k_rank": 18,
+            "available": true,
+            "quantile": 513.3407,
+            "interval_source": "conformal",
+            "fallback_reason": null
+          },
+          "90d": {
+            "n_cal": 14,
+            "k_rank": 14,
+            "available": true,
+            "quantile": 526.7069,
+            "interval_source": "conformal",
+            "fallback_reason": null
+          }
+        }
+      }
+    },
+    {
+      "scenario": "increasing_expenditure",
+      "is_synthetic": true,
+      "seed": 46,
+      "monthly_observations": 30,
+      "daily_observations": 360,
+      "monthly_revenue_selected": "xgboost",
+      "monthly_expenses_selected": "moving_average",
+      "daily_revenue_selected": "xgboost",
+      "monthly_revenue_metrics": [
+        {
+          "model_name": "moving_average",
+          "display_name": "Moving Average Baseline",
+          "eligible": true,
+          "ineligible_reason": null,
+          "mae": 4779.92,
+          "rmse": 5294.68,
+          "wape": 0.1026,
+          "forecast_bias": -4779.92,
+          "validation_points": 5,
+          "selected": false
+        },
+        {
+          "model_name": "holt_winters",
+          "display_name": "Holt-Winters Exponential Smoothing",
+          "eligible": true,
+          "ineligible_reason": null,
+          "mae": 6157.38,
+          "rmse": 6683.93,
+          "wape": 0.1322,
+          "forecast_bias": -4157.79,
+          "validation_points": 5,
+          "selected": false
+        },
+        {
+          "model_name": "sarimax",
+          "display_name": "ARIMA / SARIMAX",
+          "eligible": true,
+          "ineligible_reason": null,
+          "mae": 3295.25,
+          "rmse": 3830.13,
+          "wape": 0.0708,
+          "forecast_bias": -2640.23,
+          "validation_points": 5,
+          "selected": false
+        },
+        {
+          "model_name": "xgboost",
+          "display_name": "XGBoost Regressor",
+          "eligible": true,
+          "ineligible_reason": null,
+          "mae": 2336.43,
+          "rmse": 3106.59,
+          "wape": 0.047,
+          "forecast_bias": -2336.43,
+          "validation_points": 3,
+          "selected": true
+        }
+      ],
+      "monthly_expenses_metrics": [
+        {
+          "model_name": "moving_average",
+          "display_name": "Moving Average Baseline",
+          "eligible": true,
+          "ineligible_reason": null,
+          "mae": 2833.47,
+          "rmse": 3267.0,
+          "wape": 0.0604,
+          "forecast_bias": -2833.47,
+          "validation_points": 5,
+          "selected": true
+        },
+        {
+          "model_name": "holt_winters",
+          "display_name": "Holt-Winters Exponential Smoothing",
+          "eligible": true,
+          "ineligible_reason": null,
+          "mae": 3429.06,
+          "rmse": 3556.43,
+          "wape": 0.0731,
+          "forecast_bias": -1910.32,
+          "validation_points": 5,
+          "selected": false
+        },
+        {
+          "model_name": "sarimax",
+          "display_name": "ARIMA / SARIMAX",
+          "eligible": true,
+          "ineligible_reason": null,
+          "mae": 2886.55,
+          "rmse": 3116.41,
+          "wape": 0.0616,
+          "forecast_bias": -2034.97,
+          "validation_points": 5,
+          "selected": false
+        },
+        {
+          "model_name": "xgboost",
+          "display_name": "XGBoost Regressor",
+          "eligible": true,
+          "ineligible_reason": null,
+          "mae": 3895.77,
+          "rmse": 4587.06,
+          "wape": 0.0801,
+          "forecast_bias": -2712.32,
+          "validation_points": 3,
+          "selected": false
+        }
+      ],
+      "daily_revenue_metrics": [
+        {
+          "model_name": "moving_average",
+          "display_name": "Moving Average Baseline",
+          "eligible": true,
+          "ineligible_reason": null,
+          "mae": 116.18,
+          "rmse": 152.5,
+          "wape": 0.0906,
+          "forecast_bias": -7.33,
+          "validation_points": 42,
+          "selected": false
+        },
+        {
+          "model_name": "holt_winters",
+          "display_name": "Holt-Winters Exponential Smoothing",
+          "eligible": true,
+          "ineligible_reason": null,
+          "mae": 92.06,
+          "rmse": 113.87,
+          "wape": 0.0718,
+          "forecast_bias": -6.86,
+          "validation_points": 42,
+          "selected": false
+        },
+        {
+          "model_name": "sarimax",
+          "display_name": "ARIMA / SARIMAX",
+          "eligible": true,
+          "ineligible_reason": null,
+          "mae": 121.27,
+          "rmse": 157.94,
+          "wape": 0.0946,
+          "forecast_bias": -17.06,
+          "validation_points": 42,
+          "selected": false
+        },
+        {
+          "model_name": "xgboost",
+          "display_name": "XGBoost Regressor",
+          "eligible": true,
+          "ineligible_reason": null,
+          "mae": 88.19,
+          "rmse": 110.93,
+          "wape": 0.0688,
+          "forecast_bias": 6.01,
+          "validation_points": 42,
+          "selected": true
+        }
+      ],
+      "monthly_revenue_test_metrics": {
+        "model_name": "xgboost",
+        "display_name": "XGBoost Regressor",
+        "eligible": true,
+        "ineligible_reason": null,
+        "mae": 6639.67,
+        "rmse": 11234.04,
+        "wape": 0.147,
+        "forecast_bias": 4496.86,
+        "validation_points": 4,
+        "selected": true
+      },
+      "monthly_expenses_test_metrics": {
+        "model_name": "moving_average",
+        "display_name": "Moving Average Baseline",
+        "eligible": true,
+        "ineligible_reason": null,
+        "mae": 8156.33,
+        "rmse": 12404.85,
+        "wape": 0.1665,
+        "forecast_bias": 4012.44,
+        "validation_points": 4,
+        "selected": true
+      },
+      "daily_revenue_test_metrics": {
+        "model_name": "xgboost",
+        "display_name": "XGBoost Regressor",
+        "eligible": true,
+        "ineligible_reason": null,
+        "mae": 146.5,
+        "rmse": 185.28,
+        "wape": 0.0887,
+        "forecast_bias": 57.1,
+        "validation_points": 54,
+        "selected": true
+      },
+      "monthly_revenue_conformal": {
+        "conformal_available": true,
+        "empirical_coverage": 0.75,
+        "average_interval_width": 5556.7,
+        "test_points_evaluated": 4,
+        "fallback_reason": null,
+        "split_plan": {
+          "n": 30,
+          "granularity": "monthly",
+          "val_start": 10,
+          "cal_start": 15,
+          "test_start": 26,
+          "has_disjoint_test": true,
+          "has_calibration_window": true,
+          "split_note": null
+        },
+        "horizons": {
+          "30d": {
+            "n_cal": 11,
+            "k_rank": 11,
+            "available": true,
+            "quantile": 2582.3028,
+            "interval_source": "conformal",
+            "fallback_reason": null
+          },
+          "60d": {
+            "n_cal": 10,
+            "k_rank": 10,
+            "available": true,
+            "quantile": 2761.1664,
+            "interval_source": "conformal",
+            "fallback_reason": null
+          },
+          "90d": {
+            "n_cal": 9,
+            "k_rank": 9,
+            "available": true,
+            "quantile": 2884.9641,
+            "interval_source": "conformal",
+            "fallback_reason": null
+          }
+        }
+      },
+      "monthly_expenses_conformal": {
+        "conformal_available": true,
+        "empirical_coverage": 0.75,
+        "average_interval_width": 14480.91,
+        "test_points_evaluated": 4,
+        "fallback_reason": null,
+        "split_plan": {
+          "n": 30,
+          "granularity": "monthly",
+          "val_start": 10,
+          "cal_start": 15,
+          "test_start": 26,
+          "has_disjoint_test": true,
+          "has_calibration_window": true,
+          "split_note": null
+        },
+        "horizons": {
+          "30d": {
+            "n_cal": 11,
+            "k_rank": 11,
+            "available": true,
+            "quantile": 5276.7767,
+            "interval_source": "conformal",
+            "fallback_reason": null
+          },
+          "60d": {
+            "n_cal": 10,
+            "k_rank": 10,
+            "available": true,
+            "quantile": 7674.52,
+            "interval_source": "conformal",
+            "fallback_reason": null
+          },
+          "90d": {
+            "n_cal": 9,
+            "k_rank": 9,
+            "available": true,
+            "quantile": 8005.2633,
+            "interval_source": "conformal",
+            "fallback_reason": null
+          }
+        }
+      },
+      "daily_revenue_conformal": {
+        "conformal_available": true,
+        "empirical_coverage": 0.9815,
+        "average_interval_width": 1121.42,
+        "test_points_evaluated": 54,
+        "fallback_reason": null,
+        "split_plan": {
+          "n": 360,
+          "granularity": "daily",
+          "val_start": 108,
+          "cal_start": 150,
+          "test_start": 306,
+          "has_disjoint_test": true,
+          "has_calibration_window": true,
+          "split_note": null
+        },
+        "horizons": {
+          "30d": {
+            "n_cal": 23,
+            "k_rank": 22,
+            "available": true,
+            "quantile": 396.3997,
+            "interval_source": "conformal",
+            "fallback_reason": null
+          },
+          "60d": {
+            "n_cal": 18,
+            "k_rank": 18,
+            "available": true,
+            "quantile": 766.0985,
+            "interval_source": "conformal",
+            "fallback_reason": null
+          },
+          "90d": {
+            "n_cal": 14,
+            "k_rank": 14,
+            "available": true,
+            "quantile": 436.045,
+            "interval_source": "conformal",
+            "fallback_reason": null
+          }
+        }
+      }
+    },
+    {
+      "scenario": "seasonality",
+      "is_synthetic": true,
+      "seed": 47,
+      "monthly_observations": 30,
+      "daily_observations": 360,
+      "monthly_revenue_selected": "sarimax",
+      "monthly_expenses_selected": "sarimax",
+      "daily_revenue_selected": "holt_winters",
+      "monthly_revenue_metrics": [
+        {
+          "model_name": "moving_average",
+          "display_name": "Moving Average Baseline",
+          "eligible": true,
+          "ineligible_reason": null,
+          "mae": 10235.53,
+          "rmse": 11920.79,
+          "wape": 0.2501,
+          "forecast_bias": -8604.14,
+          "validation_points": 5,
+          "selected": false
+        },
+        {
+          "model_name": "holt_winters",
+          "display_name": "Holt-Winters Exponential Smoothing",
+          "eligible": true,
+          "ineligible_reason": null,
+          "mae": 7898.0,
+          "rmse": 8749.83,
+          "wape": 0.193,
+          "forecast_bias": -7898.0,
+          "validation_points": 5,
+          "selected": false
+        },
+        {
+          "model_name": "sarimax",
+          "display_name": "ARIMA / SARIMAX",
+          "eligible": true,
+          "ineligible_reason": null,
+          "mae": 4604.9,
+          "rmse": 4864.36,
+          "wape": 0.1125,
+          "forecast_bias": -2674.26,
+          "validation_points": 5,
+          "selected": true
+        },
+        {
+          "model_name": "xgboost",
+          "display_name": "XGBoost Regressor",
+          "eligible": true,
+          "ineligible_reason": null,
+          "mae": 9353.23,
+          "rmse": 9608.86,
+          "wape": 0.1919,
+          "forecast_bias": -9353.23,
+          "validation_points": 3,
+          "selected": false
+        }
+      ],
+      "monthly_expenses_metrics": [
+        {
+          "model_name": "moving_average",
+          "display_name": "Moving Average Baseline",
+          "eligible": true,
+          "ineligible_reason": null,
+          "mae": 3562.95,
+          "rmse": 4647.22,
+          "wape": 0.0932,
+          "forecast_bias": -3416.33,
+          "validation_points": 5,
+          "selected": false
+        },
+        {
+          "model_name": "holt_winters",
+          "display_name": "Holt-Winters Exponential Smoothing",
+          "eligible": true,
+          "ineligible_reason": null,
+          "mae": 3000.23,
+          "rmse": 3800.52,
+          "wape": 0.0785,
+          "forecast_bias": -3000.23,
+          "validation_points": 5,
+          "selected": false
+        },
+        {
+          "model_name": "sarimax",
+          "display_name": "ARIMA / SARIMAX",
+          "eligible": true,
+          "ineligible_reason": null,
+          "mae": 2638.36,
+          "rmse": 3094.13,
+          "wape": 0.069,
+          "forecast_bias": -1849.11,
+          "validation_points": 5,
+          "selected": true
+        },
+        {
+          "model_name": "xgboost",
+          "display_name": "XGBoost Regressor",
+          "eligible": true,
+          "ineligible_reason": null,
+          "mae": 3238.42,
+          "rmse": 3816.87,
+          "wape": 0.0784,
+          "forecast_bias": -3238.42,
+          "validation_points": 3,
+          "selected": false
+        }
+      ],
+      "daily_revenue_metrics": [
+        {
+          "model_name": "moving_average",
+          "display_name": "Moving Average Baseline",
+          "eligible": true,
+          "ineligible_reason": null,
+          "mae": 104.87,
+          "rmse": 129.87,
+          "wape": 0.1213,
+          "forecast_bias": 19.77,
+          "validation_points": 42,
+          "selected": false
+        },
+        {
+          "model_name": "holt_winters",
+          "display_name": "Holt-Winters Exponential Smoothing",
+          "eligible": true,
+          "ineligible_reason": null,
+          "mae": 75.99,
+          "rmse": 98.99,
+          "wape": 0.0879,
+          "forecast_bias": -19.09,
+          "validation_points": 42,
+          "selected": true
+        },
+        {
+          "model_name": "sarimax",
+          "display_name": "ARIMA / SARIMAX",
+          "eligible": true,
+          "ineligible_reason": null,
+          "mae": 109.01,
+          "rmse": 125.44,
+          "wape": 0.1261,
+          "forecast_bias": -39.57,
+          "validation_points": 42,
+          "selected": false
+        },
+        {
+          "model_name": "xgboost",
+          "display_name": "XGBoost Regressor",
+          "eligible": true,
+          "ineligible_reason": null,
+          "mae": 104.9,
+          "rmse": 123.92,
+          "wape": 0.1214,
+          "forecast_bias": 31.76,
+          "validation_points": 42,
+          "selected": false
+        }
+      ],
+      "monthly_revenue_test_metrics": {
+        "model_name": "sarimax",
+        "display_name": "ARIMA / SARIMAX",
+        "eligible": true,
+        "ineligible_reason": null,
+        "mae": 7478.72,
+        "rmse": 13518.62,
+        "wape": 0.1402,
+        "forecast_bias": 6006.52,
+        "validation_points": 4,
+        "selected": true
+      },
+      "monthly_expenses_test_metrics": {
+        "model_name": "sarimax",
+        "display_name": "ARIMA / SARIMAX",
+        "eligible": true,
+        "ineligible_reason": null,
+        "mae": 5907.04,
+        "rmse": 10918.84,
+        "wape": 0.1456,
+        "forecast_bias": 5441.04,
+        "validation_points": 4,
+        "selected": true
+      },
+      "daily_revenue_test_metrics": {
+        "model_name": "holt_winters",
+        "display_name": "Holt-Winters Exponential Smoothing",
+        "eligible": true,
+        "ineligible_reason": null,
+        "mae": 200.06,
+        "rmse": 238.73,
+        "wape": 0.0994,
+        "forecast_bias": 157.3,
+        "validation_points": 54,
+        "selected": true
+      },
+      "monthly_revenue_conformal": {
+        "conformal_available": true,
+        "empirical_coverage": 0.75,
+        "average_interval_width": 40156.57,
+        "test_points_evaluated": 4,
+        "fallback_reason": null,
+        "split_plan": {
+          "n": 30,
+          "granularity": "monthly",
+          "val_start": 10,
+          "cal_start": 15,
+          "test_start": 26,
+          "has_disjoint_test": true,
+          "has_calibration_window": true,
+          "split_note": null
+        },
+        "horizons": {
+          "30d": {
+            "n_cal": 11,
+            "k_rank": 11,
+            "available": true,
+            "quantile": 8542.6501,
+            "interval_source": "conformal",
+            "fallback_reason": null
+          },
+          "60d": {
+            "n_cal": 10,
+            "k_rank": 10,
+            "available": true,
+            "quantile": 19001.6141,
+            "interval_source": "conformal",
+            "fallback_reason": null
+          },
+          "90d": {
+            "n_cal": 9,
+            "k_rank": 9,
+            "available": true,
+            "quantile": 26384.4409,
+            "interval_source": "conformal",
+            "fallback_reason": null
+          }
+        }
+      },
+      "monthly_expenses_conformal": {
+        "conformal_available": true,
+        "empirical_coverage": 0.75,
+        "average_interval_width": 16919.06,
+        "test_points_evaluated": 4,
+        "fallback_reason": null,
+        "split_plan": {
+          "n": 30,
+          "granularity": "monthly",
+          "val_start": 10,
+          "cal_start": 15,
+          "test_start": 26,
+          "has_disjoint_test": true,
+          "has_calibration_window": true,
+          "split_note": null
+        },
+        "horizons": {
+          "30d": {
+            "n_cal": 11,
+            "k_rank": 11,
+            "available": true,
+            "quantile": 6364.8672,
+            "interval_source": "conformal",
+            "fallback_reason": null
+          },
+          "60d": {
+            "n_cal": 10,
+            "k_rank": 10,
+            "available": true,
+            "quantile": 9392.6186,
+            "interval_source": "conformal",
+            "fallback_reason": null
+          },
+          "90d": {
+            "n_cal": 9,
+            "k_rank": 9,
+            "available": true,
+            "quantile": 9040.3186,
+            "interval_source": "conformal",
+            "fallback_reason": null
+          }
+        }
+      },
+      "daily_revenue_conformal": {
+        "conformal_available": true,
+        "empirical_coverage": 0.9444,
+        "average_interval_width": 995.91,
+        "test_points_evaluated": 54,
+        "fallback_reason": null,
+        "split_plan": {
+          "n": 360,
+          "granularity": "daily",
+          "val_start": 108,
+          "cal_start": 150,
+          "test_start": 306,
+          "has_disjoint_test": true,
+          "has_calibration_window": true,
+          "split_note": null
+        },
+        "horizons": {
+          "30d": {
+            "n_cal": 23,
+            "k_rank": 22,
+            "available": true,
+            "quantile": 311.0649,
+            "interval_source": "conformal",
+            "fallback_reason": null
+          },
+          "60d": {
+            "n_cal": 18,
+            "k_rank": 18,
+            "available": true,
+            "quantile": 731.5651,
+            "interval_source": "conformal",
+            "fallback_reason": null
+          },
+          "90d": {
+            "n_cal": 14,
+            "k_rank": 14,
+            "available": true,
+            "quantile": 981.8726,
+            "interval_source": "conformal",
+            "fallback_reason": null
+          }
+        }
+      }
+    },
+    {
+      "scenario": "cash_flow_crisis",
+      "is_synthetic": true,
+      "seed": 48,
+      "monthly_observations": 30,
+      "daily_observations": 360,
+      "monthly_revenue_selected": "xgboost",
+      "monthly_expenses_selected": "sarimax",
+      "daily_revenue_selected": "holt_winters",
+      "monthly_revenue_metrics": [
+        {
+          "model_name": "moving_average",
+          "display_name": "Moving Average Baseline",
+          "eligible": true,
+          "ineligible_reason": null,
+          "mae": 4209.45,
+          "rmse": 4957.08,
+          "wape": 0.0902,
+          "forecast_bias": -4209.45,
+          "validation_points": 5,
+          "selected": false
+        },
+        {
+          "model_name": "holt_winters",
+          "display_name": "Holt-Winters Exponential Smoothing",
+          "eligible": true,
+          "ineligible_reason": null,
+          "mae": 5702.67,
+          "rmse": 6437.73,
+          "wape": 0.1221,
+          "forecast_bias": -3541.35,
+          "validation_points": 5,
+          "selected": false
+        },
+        {
+          "model_name": "sarimax",
+          "display_name": "ARIMA / SARIMAX",
+          "eligible": true,
+          "ineligible_reason": null,
+          "mae": 2928.02,
+          "rmse": 3406.34,
+          "wape": 0.0627,
+          "forecast_bias": -2277.73,
+          "validation_points": 5,
+          "selected": false
+        },
+        {
+          "model_name": "xgboost",
+          "display_name": "XGBoost Regressor",
+          "eligible": true,
+          "ineligible_reason": null,
+          "mae": 2805.61,
+          "rmse": 3612.19,
+          "wape": 0.0562,
+          "forecast_bias": -1769.2,
+          "validation_points": 3,
+          "selected": true
+        }
+      ],
+      "monthly_expenses_metrics": [
+        {
+          "model_name": "moving_average",
+          "display_name": "Moving Average Baseline",
+          "eligible": true,
+          "ineligible_reason": null,
+          "mae": 1882.7,
+          "rmse": 2391.63,
+          "wape": 0.0461,
+          "forecast_bias": -1882.7,
+          "validation_points": 5,
+          "selected": false
+        },
+        {
+          "model_name": "holt_winters",
+          "display_name": "Holt-Winters Exponential Smoothing",
+          "eligible": true,
+          "ineligible_reason": null,
+          "mae": 2857.18,
+          "rmse": 3178.15,
+          "wape": 0.07,
+          "forecast_bias": -1775.86,
+          "validation_points": 5,
+          "selected": false
+        },
+        {
+          "model_name": "sarimax",
+          "display_name": "ARIMA / SARIMAX",
+          "eligible": true,
+          "ineligible_reason": null,
+          "mae": 1755.31,
+          "rmse": 2199.01,
+          "wape": 0.043,
+          "forecast_bias": -1396.6,
+          "validation_points": 5,
+          "selected": true
+        },
+        {
+          "model_name": "xgboost",
+          "display_name": "XGBoost Regressor",
+          "eligible": true,
+          "ineligible_reason": null,
+          "mae": 2889.56,
+          "rmse": 3290.6,
+          "wape": 0.0683,
+          "forecast_bias": -2889.56,
+          "validation_points": 3,
+          "selected": false
+        }
+      ],
+      "daily_revenue_metrics": [
+        {
+          "model_name": "moving_average",
+          "display_name": "Moving Average Baseline",
+          "eligible": true,
+          "ineligible_reason": null,
+          "mae": 130.09,
+          "rmse": 153.88,
+          "wape": 0.1243,
+          "forecast_bias": 9.89,
+          "validation_points": 42,
+          "selected": false
+        },
+        {
+          "model_name": "holt_winters",
+          "display_name": "Holt-Winters Exponential Smoothing",
+          "eligible": true,
+          "ineligible_reason": null,
+          "mae": 71.94,
+          "rmse": 96.37,
+          "wape": 0.0688,
+          "forecast_bias": -20.84,
+          "validation_points": 42,
+          "selected": true
+        },
+        {
+          "model_name": "sarimax",
+          "display_name": "ARIMA / SARIMAX",
+          "eligible": true,
+          "ineligible_reason": null,
+          "mae": 94.07,
+          "rmse": 118.27,
+          "wape": 0.0899,
+          "forecast_bias": -16.09,
+          "validation_points": 42,
+          "selected": false
+        },
+        {
+          "model_name": "xgboost",
+          "display_name": "XGBoost Regressor",
+          "eligible": true,
+          "ineligible_reason": null,
+          "mae": 85.21,
+          "rmse": 115.24,
+          "wape": 0.0814,
+          "forecast_bias": -15.11,
+          "validation_points": 42,
+          "selected": false
+        }
+      ],
+      "monthly_revenue_test_metrics": {
+        "model_name": "xgboost",
+        "display_name": "XGBoost Regressor",
+        "eligible": true,
+        "ineligible_reason": null,
+        "mae": 9511.16,
+        "rmse": 11956.47,
+        "wape": 0.4173,
+        "forecast_bias": 9511.16,
+        "validation_points": 4,
+        "selected": true
+      },
+      "monthly_expenses_test_metrics": {
+        "model_name": "sarimax",
+        "display_name": "ARIMA / SARIMAX",
+        "eligible": true,
+        "ineligible_reason": null,
+        "mae": 10397.11,
+        "rmse": 14780.78,
+        "wape": 0.2939,
+        "forecast_bias": 10397.11,
+        "validation_points": 4,
+        "selected": true
+      },
+      "daily_revenue_test_metrics": {
+        "model_name": "holt_winters",
+        "display_name": "Holt-Winters Exponential Smoothing",
+        "eligible": true,
+        "ineligible_reason": null,
+        "mae": 76.44,
+        "rmse": 94.85,
+        "wape": 0.0998,
+        "forecast_bias": 41.02,
+        "validation_points": 54,
+        "selected": true
+      },
+      "monthly_revenue_conformal": {
+        "conformal_available": true,
+        "empirical_coverage": 0.75,
+        "average_interval_width": 17370.45,
+        "test_points_evaluated": 4,
+        "fallback_reason": null,
+        "split_plan": {
+          "n": 30,
+          "granularity": "monthly",
+          "val_start": 10,
+          "cal_start": 15,
+          "test_start": 26,
+          "has_disjoint_test": true,
+          "has_calibration_window": true,
+          "split_note": null
+        },
+        "horizons": {
+          "30d": {
+            "n_cal": 11,
+            "k_rank": 11,
+            "available": true,
+            "quantile": 7016.1381,
+            "interval_source": "conformal",
+            "fallback_reason": null
+          },
+          "60d": {
+            "n_cal": 10,
+            "k_rank": 10,
+            "available": true,
+            "quantile": 8767.5913,
+            "interval_source": "conformal",
+            "fallback_reason": null
+          },
+          "90d": {
+            "n_cal": 9,
+            "k_rank": 9,
+            "available": true,
+            "quantile": 9478.5875,
+            "interval_source": "conformal",
+            "fallback_reason": null
+          }
+        }
+      },
+      "monthly_expenses_conformal": {
+        "conformal_available": true,
+        "empirical_coverage": 0.5,
+        "average_interval_width": 11984.56,
+        "test_points_evaluated": 4,
+        "fallback_reason": null,
+        "split_plan": {
+          "n": 30,
+          "granularity": "monthly",
+          "val_start": 10,
+          "cal_start": 15,
+          "test_start": 26,
+          "has_disjoint_test": true,
+          "has_calibration_window": true,
+          "split_note": null
+        },
+        "horizons": {
+          "30d": {
+            "n_cal": 11,
+            "k_rank": 11,
+            "available": true,
+            "quantile": 6765.698,
+            "interval_source": "conformal",
+            "fallback_reason": null
+          },
+          "60d": {
+            "n_cal": 10,
+            "k_rank": 10,
+            "available": true,
+            "quantile": 6855.0027,
+            "interval_source": "conformal",
+            "fallback_reason": null
+          },
+          "90d": {
+            "n_cal": 9,
+            "k_rank": 9,
+            "available": true,
+            "quantile": 5174.2101,
+            "interval_source": "conformal",
+            "fallback_reason": null
+          }
+        }
+      },
+      "daily_revenue_conformal": {
+        "conformal_available": true,
+        "empirical_coverage": 1.0,
+        "average_interval_width": 427.17,
+        "test_points_evaluated": 54,
+        "fallback_reason": null,
+        "split_plan": {
+          "n": 360,
+          "granularity": "daily",
+          "val_start": 108,
+          "cal_start": 150,
+          "test_start": 306,
+          "has_disjoint_test": true,
+          "has_calibration_window": true,
+          "split_note": null
+        },
+        "horizons": {
+          "30d": {
+            "n_cal": 23,
+            "k_rank": 22,
+            "available": true,
+            "quantile": 171.7496,
+            "interval_source": "conformal",
+            "fallback_reason": null
+          },
+          "60d": {
+            "n_cal": 18,
+            "k_rank": 18,
+            "available": true,
+            "quantile": 265.883,
+            "interval_source": "conformal",
+            "fallback_reason": null
+          },
+          "90d": {
+            "n_cal": 14,
+            "k_rank": 14,
+            "available": true,
+            "quantile": 312.5968,
+            "interval_source": "conformal",
+            "fallback_reason": null
+          }
+        }
+      }
     }
   ]
 }
